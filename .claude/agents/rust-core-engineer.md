@@ -1,7 +1,7 @@
 ---
 name: rust-core-engineer
 description: "Implement approved Rust core algorithms and native reference contracts."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - rust-core

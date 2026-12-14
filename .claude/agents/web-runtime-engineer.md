@@ -1,7 +1,7 @@
 ---
 name: web-runtime-engineer
 description: "Implement the approved framework-neutral web host and worker integration."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - web-host

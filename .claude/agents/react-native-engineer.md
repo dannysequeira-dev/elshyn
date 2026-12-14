@@ -1,7 +1,7 @@
 ---
 name: react-native-engineer
 description: "Implement React Native Android/iOS adapter and integration tests."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - cross-platform-mobile

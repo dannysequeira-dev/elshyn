@@ -56,3 +56,7 @@ Use official docs, local compilers, test harnesses, Git and approved package reg
 See [complete agent/skill catalog](engineering/agent-catalog.md). Additional skills cover test-first work, debugging, worktree coordination, verification, dependencies, API design, consumer integration and Spec Kit. Additional agents cover independent dependency review and debugging. Reviewer agents have only Read/Grep/Glob; ask the main session or quality engineer to run missing checks. Explicit tool allowlists limit exposed tools, not all file access by a shell. Project settings deny several common publication commands as defense in depth only; no permissive allow list, auto-approval, shell hooks or sandbox guarantee. Keep actual OS/user permissions minimal. Do not use bypass modes. Verify discovery and effective permissions locally before trusting agents. No third-party skills installed by default.
 
 Delegate at most two writing agents at once by default (adjust only after measuring RAM/CPU). Use separate approved worktrees or disjoint owned paths; one integrator owns contracts, manifests and generated docs. Keep one task per handoff, include requirement IDs and exact acceptance commands, and demand independent review before the checkpoint closes. No autonomous PR merge or release.
+
+## Model routing
+
+See [Model routing](engineering/model-routing.md) for the explicit model assignment, two read-only scouts and escalation policy.

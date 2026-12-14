@@ -1,7 +1,7 @@
 ---
 name: android-engineer
 description: "Implement Android host, Kotlin wrapper, AAR and native device checks."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - native-mobile-hosts

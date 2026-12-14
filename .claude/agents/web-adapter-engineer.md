@@ -1,7 +1,7 @@
 ---
 name: web-adapter-engineer
 description: "Implement approved React, Vue, Svelte and Angular adapters."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - web-framework-adapters

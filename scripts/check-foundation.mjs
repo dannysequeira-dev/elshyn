@@ -24,6 +24,15 @@ for(const s of skills){const raw=read(`.claude/skills/${s}/SKILL.md`); assert(ra
 const agents=readdirSync(resolve(root,'.claude/agents')).filter(x=>x.endsWith('.md'));
 assert(agents.length>=18,'Missing agents');
 for(const a of agents){const raw=read(`.claude/agents/${a}`); assert(raw.startsWith(`---\nname: ${a.slice(0,-3)}\n`)&&/^description: .+/m.test(raw),`Invalid agent: ${a}`); for(const match of raw.split('---')[1].matchAll(/^  - ([a-z-]+)$/gm)) assert(skills.includes(match[1]),`Unknown skill ${match[1]} in ${a}`);}
+const expectedModels=JSON.parse(read('docs/engineering/agent-models.json'));
+assert(Object.keys(expectedModels).length===20,'Model routing matrix incomplete');
+for(const [name,model] of Object.entries(expectedModels)){
+ assert(['opus','sonnet','haiku'].includes(model),`Invalid model: ${name}`);
+ const raw=read(`.claude/agents/${name}.md`).split('---')[1];
+ assert(raw.split('\n').filter(line=>line.startsWith('model: ')).length===1&&raw.split('\n').includes(`model: ${model}`),`Agent model mismatch: ${name}`);
+ if(model==='haiku') assert(raw.split('\n').includes('tools: Read, Grep, Glob'),`Haiku scout tools must be read-only: ${name}`);
+}
+console.log('Model routing verified: 4 Opus, 14 Sonnet, 2 Haiku definitions (runtime selection not tested).');
 const settings=JSON.parse(read('.claude/settings.json')); assert(!settings.permissions?.allow?.length,'Unexpected pre-approved permissions');
 assert(!has('.github/workflows'),'GitHub Actions not approved for initial foundation');
 const sync=spawnSync(process.execPath,['scripts/sync-docs.mjs','--check'],{cwd:root,stdio:'inherit'}); assert(sync.status===0,'Documentation parity failed');

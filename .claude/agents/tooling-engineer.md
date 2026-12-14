@@ -1,7 +1,7 @@
 ---
 name: tooling-engineer
 description: "Implement independent CLI and reproducible build/packaging tools."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - developer-tooling

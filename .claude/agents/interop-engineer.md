@@ -1,7 +1,7 @@
 ---
 name: interop-engineer
 description: "Implement approved Rust/WASM/C ABI/UniFFI transports and generated binding contracts."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - abi-interop

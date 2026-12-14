@@ -1,7 +1,7 @@
 ---
 name: quality-engineer
 description: "Build conformance, property, browser/device and package integration tests and quality checks."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - contract-testing

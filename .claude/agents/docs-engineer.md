@@ -1,7 +1,7 @@
 ---
 name: docs-engineer
 description: "Maintain canonical docs, website, Wiki generation, API references and examples."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - documentation-sync

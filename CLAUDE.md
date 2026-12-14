@@ -7,3 +7,7 @@ Read `AGENTS.md`, `docs/constitution.md`, `docs/agent-workflow.md` and the activ
 - Run the actual relevant gates, retain raw evidence and request independent review. Never report skipped/unavailable tests as passing; never claim measured performance without raw reproducible data.
 - Do not push, merge, publish, change permissions, deploy, install external plugins/extensions, or add GitHub Actions without explicit owner approval. No broad auto-approval or bypass mode.
 - Preserve `brand/` and `docs/brand.md` exactly unless owner requests a visual change. Product remains independent of all consumers. Write public docs and code in English.
+
+## Model routing
+
+Follow `docs/engineering/model-routing.md`. Route routine factual discovery to `repo-scout` or `evidence-scout` (Haiku), implementation and test work to Sonnet agents, and architectural/security/final release decisions to Opus agents. Do not override their declared models for convenience. Record model substitutions and retain independent review.

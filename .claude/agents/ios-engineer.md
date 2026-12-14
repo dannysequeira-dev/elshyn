@@ -1,7 +1,7 @@
 ---
 name: ios-engineer
 description: "Implement iOS host, Swift wrapper, XCFramework/SwiftPM and device checks."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - native-mobile-hosts

@@ -1,7 +1,7 @@
 ---
 name: architect
 description: "Architecture and contract design; use for boundary changes, platform choices, ADRs and scope review."
-model: inherit
+model: opus
 tools: Read, Grep, Glob
 skills:
   - scope-traceability

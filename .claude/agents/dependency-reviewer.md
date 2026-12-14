@@ -1,7 +1,7 @@
 ---
 name: dependency-reviewer
 description: "Review proposed dependencies, third-party tooling, licenses and supply-chain impact independently."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob
 skills:
   - dependency-review

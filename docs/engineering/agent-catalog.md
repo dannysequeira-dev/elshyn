@@ -50,3 +50,7 @@ Project-local Claude Code configuration. Spec Kit adds upstream `speckit-*` skil
 | `web-framework-adapters` | Use for React, Vue, Svelte or Angular package changes. |
 | `web-host` | Use for browser lifecycle, WASM loader, web worker, SSR and browser execution changes. |
 | `worktree-coordination` | Use when the main session delegates parallel tasks or coordinates isolated feature branches. |
+
+## Model routing
+
+See [Model routing](model-routing.md) for all 20 named agents, including `repo-scout` and `evidence-scout` (Haiku; read-only; no preloaded skills).

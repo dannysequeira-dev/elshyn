@@ -1,7 +1,7 @@
 ---
 name: release-auditor
 description: "Independently evaluate full release readiness across features, targets, docs and packaging."
-model: inherit
+model: opus
 tools: Read, Grep, Glob
 skills:
   - release-readiness

@@ -1,7 +1,7 @@
 ---
 name: architecture-reviewer
 description: "Independently verify dependency boundaries, scope and public contract consistency."
-model: inherit
+model: opus
 tools: Read, Grep, Glob
 skills:
   - scope-traceability

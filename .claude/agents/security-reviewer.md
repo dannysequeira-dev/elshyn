@@ -1,7 +1,7 @@
 ---
 name: security-reviewer
 description: "Independently review unsafe/FFI, privacy, dependencies and supply chain."
-model: inherit
+model: opus
 tools: Read, Grep, Glob
 skills:
   - security-review

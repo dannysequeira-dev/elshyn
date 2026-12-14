@@ -1,7 +1,7 @@
 ---
 name: debugging-engineer
 description: "Investigate a reproducible defect or regression within an assigned slice, then propose or implement an approved minimal fix."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - systematic-debugging

@@ -1,7 +1,7 @@
 ---
 name: performance-engineer
 description: "Design and execute reproducible benchmarks and analyze size/latency/memory regressions."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - performance-evidence

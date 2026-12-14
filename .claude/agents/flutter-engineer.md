@@ -1,7 +1,7 @@
 ---
 name: flutter-engineer
 description: "Implement Flutter Android/iOS adapter, FFI and isolate lifecycle."
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
   - cross-platform-mobile
