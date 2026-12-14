@@ -13,3 +13,26 @@ Desktop.ini
 .env
 .env.local
 .env.*.local
+
+# Build and test outputs (lockfiles are deliberately tracked)
+node_modules/
+/target/
+**/target/
+**/dist/
+**/pkg/
+**/.dart_tool/
+**/.gradle/
+**/build/
+**/.build/
+**/DerivedData/
+**/.astro/
+coverage/
+.artifacts/
+playwright-report/
+test-results/
+*.xcuserstate
+xcuserdata/
+.claude/settings.local.json
+.env.*
+!.env.example
+!.env.*.example

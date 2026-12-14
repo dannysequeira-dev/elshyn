@@ -1,0 +1,19 @@
+{
+  "name": "elshyn-foundation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:foundation": "node scripts/check-foundation.mjs",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check",
+    "check:scaffold": "node scripts/check-quality.mjs",
+    "check": "node scripts/check-foundation.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,11 @@
+[package]
+name = "elshyn-wasm"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+elshyn-core = { path = "../core" }

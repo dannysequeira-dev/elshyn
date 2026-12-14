@@ -1,0 +1,3 @@
+# Documentation site scaffold
+
+Astro Starlight is the proposed site generator. Pin supported Astro/Starlight versions and create the active site package manifest at C0. Config/source templates exist; no dependencies are installed and site is not built or deployed. `node scripts/sync-docs.mjs` regenerates source content from docs/manual. Generated Markdown is not manually edited. Add API reference generators, version selection, accessible navigation/search, working links, examples and brand at the approved checkpoints. `astro build` and deployed URL verification are mandatory before public release.

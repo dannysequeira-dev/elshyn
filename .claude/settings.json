@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Bash(git push *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh release create *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(cargo publish *)",
+      "Bash(dart pub publish *)",
+      "Bash(flutter pub publish *)",
+      "Bash(twine upload *)"
+    ]
+  }
+}

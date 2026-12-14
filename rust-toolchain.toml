@@ -1,0 +1,6 @@
+# Provisional; replace stable with an approved exact release at C0.
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]
