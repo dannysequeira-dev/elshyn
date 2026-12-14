@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" role="img" aria-label="Elshyn mark for dark backgrounds">
+  <title>Elshyn mark for dark backgrounds</title>
+    <g fill="none" stroke-linecap="square" stroke-linejoin="round" stroke-width="9">
+      <path d="M100 15 H20 V95 H100" stroke="#EDF4FF"/>
+      <path d="M20 55 H48 L74 33 H100" stroke="#64E4D2"/>
+    </g>
+</svg>

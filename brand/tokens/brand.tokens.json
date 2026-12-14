@@ -1,0 +1,24 @@
+{
+  "name": "Elshyn",
+  "version": "1.0",
+  "color": {
+    "obsidian": "#0B111B",
+    "deep-navy": "#142033",
+    "adaptive": "#64E4D2",
+    "signal": "#78A9FF",
+    "frost": "#EDF4FF",
+    "light-background": "#F4F7FB",
+    "adaptive-light": "#168F83",
+    "muted-dark": "#8D9EB4",
+    "muted-light": "#526477"
+  },
+  "typography": {
+    "display": "Space Grotesk, system-ui, sans-serif",
+    "body": "system-ui, sans-serif",
+    "technical": "JetBrains Mono, ui-monospace, monospace",
+    "wordmark": "system-ui, sans-serif"
+  },
+  "tagline": "Performance that adapts.",
+  "philosophy": "Strength in adaptation.",
+  "inspiration": "Isaiah 40:31"
+}

@@ -1,0 +1,14 @@
+:root {
+  --elshyn-obsidian: #0B111B;
+  --elshyn-deep-navy: #142033;
+  --elshyn-adaptive: #64E4D2;
+  --elshyn-signal: #78A9FF;
+  --elshyn-frost: #EDF4FF;
+  --elshyn-light-background: #F4F7FB;
+  --elshyn-adaptive-light: #168F83;
+  --elshyn-muted-dark: #8D9EB4;
+  --elshyn-muted-light: #526477;
+  --elshyn-font-display: "Space Grotesk", system-ui, sans-serif;
+  --elshyn-font-body: system-ui, sans-serif;
+  --elshyn-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
