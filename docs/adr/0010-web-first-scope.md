@@ -10,7 +10,7 @@ The earlier draft required eleven targets, including four native mobile integrat
 
 1.0.0 delivers all F01-F13 on seven targets: native Rust, portable C ABI, WebAssembly with vanilla JavaScript/TypeScript, React, Vue, Angular and Svelte. React Native, Flutter, Kotlin/Android and Swift/iOS are deferred to a provisional 2.0.0. The vanilla API must serve arbitrary web frameworks. The core keeps architectural portability; no unverified platform is claimed. This is not an MVP.
 
-Rust is the single engine implementation. The browser engine requires WebAssembly; the TypeScript engine subset and no-WASM fallback are removed from 1.0.0. Initialization failures are typed errors; imports are SSR-safe; runtime instances are multiple and explicitly owned, with no mandatory singleton or global registry. The CLI command is `elshyn`. Windows x64 and Linux x64 are the proposed mandatory native verification platforms; macOS and ARM64 platforms are unverified candidates; browser testing covers Chromium, Firefox and WebKit.
+Rust is the single engine implementation. The browser engine requires WebAssembly; the TypeScript engine subset and no-WASM fallback are removed from 1.0.0. Initialization failures are typed errors; imports are SSR-safe; runtime instances are multiple and explicitly owned, with no mandatory singleton or global registry. The CLI command is `elshyn`. Windows x64 and Linux x64 are the mandatory native verification platforms; macOS and ARM64 platforms are unverified candidates; browser testing covers Chromium, Firefox and WebKit.
 
 ## Consequences
 

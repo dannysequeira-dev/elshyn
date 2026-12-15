@@ -1,5 +1,5 @@
 # Contributing and governance
 
-Maintainer-led governance, proposed Apache-2.0, conduct/security routes, local checks and review. Final policy and contacts require approval.
+Maintainer-led governance, Apache-2.0 with DCO sign-off, conduct/security routes, local checks and review. External contributions are not accepted until the reporting contacts exist.
 
 Status: draft; expand and validate against actual implementation before release.

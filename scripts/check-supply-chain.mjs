@@ -32,16 +32,17 @@ try {
     const dir = join(temp, name);
     mkdirSync(dir);
     writeFileSync(join(dir, 'probe.txt'), content);
-    const result = capture(gitleaks, ['dir', ...common, '--verbose', dir]);
+    // The probes use the repository configuration, so weakening it fails the self-test.
+    const result = capture(gitleaks, ['dir', ...common, '--config', join(root, '.gitleaks.toml'), '--verbose', dir]);
     if (`${result.stdout}${result.stderr}`.includes(token)) fail('Scanner output exposed the value');
     return result.status === 1;
   };
   if (!probe('plain', `token = "${token}"\n`)) fail('Scanner self-test: plain token not detected');
   if (!probe('allow', `token = "${token}" # gitleaks:allow\n`)) fail('Scanner self-test: inline allow comment honored');
   console.log('Scanner self-test passed: plain token detected, inline allow comments ignored, value redacted.');
-  // Reported, not required: these document what the scanner does not see.
   const encoded = Buffer.from(`token = "${token}"\n`);
-  console.log(`Known-limit probe, base64: ${probe('base64', encoded.toString('base64')) ? 'detected' : 'NOT detected'}`);
+  if (!probe('base64', encoded.toString('base64'))) fail('Scanner self-test: base64 token not detected');
+  // Reported, not required: this documents what the scanner does not see.
   console.log(`Known-limit probe, UTF-16: ${probe('utf16', Buffer.from(`﻿token = "${token}"\n`, 'utf16le')) ? 'detected' : 'NOT detected'}`);
 
   // Tracked and untracked files as they are on disk, without ignored build folders.

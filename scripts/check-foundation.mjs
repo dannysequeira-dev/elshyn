@@ -40,6 +40,11 @@ for (const [name, version] of Object.entries(manifestPackage.devDependencies ?? 
 for (const [name, spec] of Object.entries(json('docs/engineering/tools.json'))) {
   for (const platform of ['win32-x64', 'linux-x64']) assert(spec[platform]?.url.startsWith('https://github.com/') && /^[0-9a-f]{64}$/.test(spec[platform].sha256), `Unpinned tool: ${name} ${platform}`);
 }
+assert(manifestPackage.packageManager.startsWith(`pnpm@${json('docs/engineering/tools.json').pnpm.version}+`), 'pnpm versions differ between package.json and tools.json');
+// Scanner and dependency policy: any allowlist, exception or extra license is a reviewed gate change.
+const settingsOnly = path => read(path).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).join('\n');
+assert(settingsOnly('.gitleaks.toml') === 'title = "elshyn"\n[extend]\nuseDefault = true', 'Scanner configuration changed');
+assert(sha(settingsOnly('deny.toml')) === 'c3048f0686fc23907509ed7b61ced2a2136fa98f4376aab0b3315966efe6dadc', 'Dependency policy changed');
 const workspaceSettings = read('pnpm-workspace.yaml').split('\n');
 for (const line of ['minimumReleaseAge: 20160', 'minimumReleaseAgeStrict: true', 'minimumReleaseAgeIgnoreMissingTime: false', 'strictDepBuilds: true', 'allowBuilds: {}', 'blockExoticSubdeps: true']) assert(workspaceSettings.includes(line), `Missing pnpm policy: ${line}`);
 
@@ -95,7 +100,8 @@ for (const f of m.features) {
   assert(JSON.stringify(scope.find(r => r[0] === f.id)) === JSON.stringify([f.id, f.name, f.acceptance]), `Product scope mismatch: ${f.id}`);
 }
 const support = read('docs/platform-support.md');
-for (const t of m.platforms) assert(support.includes(`| ${t.name} | ${t.scope} | ${t.distribution} |`), `Platform support mismatch: ${t.id}`);
+for (const t of m.platforms) assert(support.includes(`| ${t.name} | ${t.scope} | ${t.distribution} | ${t.host} |`), `Platform support mismatch: ${t.id}`);
+for (const t of m.platforms) assert(read(`docs/manual/adapters/${t.id}.md`).includes(t.host), `Adapter guide differs from the matrix: ${t.id}`);
 
 assert(support.includes(`(\`${cli.command}\`), ${cli.scope}, via ${cli.distribution}.`), 'Platform support mismatch: cli');
 

@@ -10,7 +10,7 @@ Chromium, Firefox, WebKit; a mobile browser claim requires physical-device evide
 
 ## How it works
 
-Browser host; requestAnimationFrame and feature-detected observers; the engine runs in WebAssembly, which is required; initialization failures are typed errors. The engine computes decisions using versioned shared contracts; this host is responsible for actual execution and lifecycle, not a second policy engine.
+Browser host usable from any web framework; requestAnimationFrame and feature-detected observers; WASM engine required, with typed initialization errors. The engine computes decisions using versioned shared contracts; this host is responsible for actual execution and lifecycle, not a second policy engine.
 
 ## Integration and release acceptance
 

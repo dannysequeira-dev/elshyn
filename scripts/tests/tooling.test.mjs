@@ -75,6 +75,8 @@ rejects('a checkpoint the plan does not cover', c => {
 }, /plan C4 does not mention F02/);
 rejects('tasks that omit a mapped feature', c => c.replace('specs/001-foundation/tasks.md', 'F13 game-loop', 'game-loop'), /tasks C7 does not mention F13/);
 rejects('platform support drift', c => c.replace('docs/platform-support.md', '| Rust native |', '| Rust |'), /Platform support mismatch: rust/);
+rejects('host integration drift', c => c.json(matrix, m => { m.platforms[5].host = 'Choose later.'; }), /Platform support mismatch: svelte/);
+rejects('an adapter guide that drifts from the matrix', c => c.replace('docs/manual/adapters/angular.md', 'Zoneless first', 'Zone only'), /Adapter guide differs from the matrix: angular/);
 rejects('CLI support drift', c => c.replace('docs/platform-support.md', '(`elshyn`)', '(`other`)'), /Platform support mismatch: cli/);
 rejects('an old command in the CLI guide', c => c.replace('docs/cli.md', 'elshyn doctor', 'adaptive doctor'), /CLI command name must be elshyn/);
 rejects('a republished deferred guide', c => c.write('docs/manual/adapters/swift.md', '# Swift\n'), /Deferred target published/);
@@ -288,6 +290,11 @@ rejects('a floating Rust channel', c => c.replace('rust-toolchain.toml', 'channe
 rejects('a ranged development dependency', c => c.json('package.json', p => { p.devDependencies.typescript = '^6.0.3'; }), /must be exact: typescript/);
 rejects('an unpinned tool', c => c.json('docs/engineering/tools.json', x => { x.gitleaks['linux-x64'].sha256 = ''; }), /Unpinned tool: gitleaks/);
 rejects('a weakened release-age policy', c => c.replace('pnpm-workspace.yaml', 'minimumReleaseAge: 20160', 'minimumReleaseAge: 0'), /Missing pnpm policy/);
+
+rejects('a scanner allowlist', c => appendFileSync(c.path('.gitleaks.toml'), "\n[allowlist]\npaths = ['.*']\n"), /Scanner configuration changed/);
+rejects('an extra allowed license', c => c.replace('deny.toml', '"Zlib",', '"Zlib",\n  "GPL-3.0",'), /Dependency policy changed/);
+rejects('an ignored advisory', c => c.replace('deny.toml', 'yanked = "deny"', 'yanked = "deny"\nignore = ["RUSTSEC-0000-0000"]'), /Dependency policy changed/);
+rejects('two pnpm versions', c => c.json('docs/engineering/tools.json', x => { x.pnpm.version = '1.0.0'; }), /pnpm versions differ/);
 
 const settingsFile = '.claude/settings.json';
 const withoutRule = test => c => c.json(settingsFile, s => { s.permissions.deny = s.permissions.deny.filter(rule => !test(rule)); });

@@ -8,7 +8,7 @@ Supported browser matrix. Planned distribution: npm. Candidate source: packages/
 
 ## How it works
 
-Injectable instance and destruction; avoid change-detection churn; choose zone/zoneless support at C0. The engine computes decisions using versioned shared contracts; this host is responsible for actual execution and lifecycle, not a second policy engine.
+Zoneless first, with tested Zone.js compatibility; injectable instance and destruction; avoid change-detection churn. The engine computes decisions using versioned shared contracts; this host is responsible for actual execution and lifecycle, not a second policy engine.
 
 ## Integration and release acceptance
 

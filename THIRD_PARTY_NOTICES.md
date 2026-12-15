@@ -1,6 +1,6 @@
 # Third-party notices
 
-Material in this repository that comes from third parties, with its license. The Elshyn license decision is separate and still pending.
+Material in this repository that comes from third parties, with its license. Elshyn itself is licensed under Apache-2.0 (LICENSE).
 
 ## GitHub Spec Kit
 

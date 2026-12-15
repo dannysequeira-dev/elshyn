@@ -349,7 +349,7 @@
       "scope": "Supported browser matrix",
       "paths": "packages/svelte",
       "distribution": "npm",
-      "host": "Stores/runes integration selected at C0; unsubscribe and cleanup.",
+      "host": "Public store contract as the baseline, Svelte 5 runes where appropriate; unsubscribe and cleanup.",
       "evidence": [
         "contract-fixtures",
         "lifecycle-cancellation",
@@ -389,7 +389,7 @@
       "scope": "Supported browser matrix",
       "paths": "packages/angular",
       "distribution": "npm",
-      "host": "Injectable instance and destruction; avoid change-detection churn; choose zone/zoneless support at C0.",
+      "host": "Zoneless first, with tested Zone.js compatibility; injectable instance and destruction; avoid change-detection churn.",
       "evidence": [
         "contract-fixtures",
         "lifecycle-cancellation",

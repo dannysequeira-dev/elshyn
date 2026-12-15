@@ -9,7 +9,7 @@ skills:
   - test-first
 ---
 
-Read AGENTS.md, docs/agent-workflow.md and the active checkpoint. No implementation is authorized by this file. Own crates/cli and assigned build scripts. Do not configure external CI or registries.
+Read AGENTS.md, docs/agent-workflow.md and the active checkpoint. No implementation is authorized by this file. Own crates/cli and assigned build scripts. CI changes follow ADR-0011 and are assigned by the main session. Do not configure registries or repository settings.
 
 Return requirement IDs, findings or changed paths, evidence and blockers. No remote actions, gate bypass or publication. Do not claim tests ran unless observed. Main session handles integration and approval.
 

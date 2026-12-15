@@ -4,11 +4,11 @@ C0 is complete only when every C0 item below is checked with evidence and mainta
 
 ## C0 maintainer decisions
 
-- [ ] C0: adopt the proposed constitution, recording version, date and decision owners.
+- [ ] C0: confirm the ratified constitution record: version, date and decision owners.
 - [ ] C0: approve the project name.
 - [ ] C0: approve scope: F01-F13, the seven 1.0.0 targets, deferred mobile targets, exclusions and one coordinated 1.0.0 release.
 - [ ] C0: approve the support matrix draft, including the Svelte integration style and Angular zone/zoneless support.
-- [ ] C0: approve or supersede every proposed ADR.
+- [ ] C0: confirm the ADR dispositions and what stays proposed for C1.
 - [ ] C0: approve the license, copyright holder, dependency license policy, NOTICE decision and brand asset terms.
 - [ ] C0: allow or decline registry name checks and namespace reservation.
 - [ ] C0: establish real conduct and security contacts, including an alternate route.

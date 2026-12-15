@@ -10,7 +10,7 @@ Supported browser matrix. Planned distribution: npm. Candidate source: packages/
 
 ## How it works
 
-Stores/runes integration selected at C0; unsubscribe and cleanup. The engine computes decisions using versioned shared contracts; this host is responsible for actual execution and lifecycle, not a second policy engine.
+Public store contract as the baseline, Svelte 5 runes where appropriate; unsubscribe and cleanup. The engine computes decisions using versioned shared contracts; this host is responsible for actual execution and lifecycle, not a second policy engine.
 
 ## Integration and release acceptance
 

@@ -2,7 +2,7 @@
   "upstream": "https://github.com/github/spec-kit",
   "version": "1.5.0",
   "commit": "5e688358d1b016b4ea9ff0c06d463e0a526bdecf",
-  "provenance": "Hashes come from a specify init run into an empty directory with the installed specify-cli 1.5.0 (412 RECORD entries match the installation; direct_url.json names the commit above), not from this working tree. The installation itself has not been independently compared with the GitHub commit.",
+  "provenance": "Hashes come from a specify init run into an empty directory with the installed specify-cli 1.5.0 (412 RECORD entries match the installation; direct_url.json names the commit above), not from this working tree. On 2026-12-14 the 403 packaged files were also byte-identical to a checkout of that commit, and the 29 files were reproduced from it.",
   "regenerate": "specify init <empty-dir> --integration claude --script ps --non-interactive --ignore-agent-tools",
   "normalization": "CRLF to LF; installed_at, updated_at and the here option replaced by placeholders",
   "license_sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",

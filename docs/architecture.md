@@ -1,4 +1,4 @@
-# Architecture - proposed
+# Architecture
 
 ## Dependency direction
 
@@ -32,7 +32,7 @@ One portable engine implementation; runtime instances are independent and explic
 
 ## Native interoperability
 
-The versioned C ABI is the preferred interoperability candidate and is not yet ratified. A single semantic contract and shared replay vectors govern all bridges. Avoid JSON in hot paths; use explicit lengths, bounds, numeric widths and ABI version. Native ABI safety is an independent release gate.
+The portable C ABI is a ratified 1.0.0 target; its design, ownership rules and versioning are decided at C1. A single semantic contract and shared replay vectors govern all bridges. Avoid JSON in hot paths; use explicit lengths, bounds, numeric widths and ABI version. Native ABI safety is an independent release gate.
 
 ## Portability
 
