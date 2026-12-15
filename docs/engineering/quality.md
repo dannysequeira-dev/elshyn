@@ -2,9 +2,9 @@
 
 ## Gates currently available
 
-`node scripts/check-foundation.mjs`: verifies brand paths, structure, release feature/target IDs, agent/skill metadata relationships, private scaffold manifests and canonical docs parity. `--with-speckit` additionally requires the official generated constitution and core skills. `node scripts/sync-docs.mjs --check` verifies generated site/Wiki Markdown. Neither gate proves runtime behavior or deployed docs.
+`node scripts/check-foundation.mjs`: verifies structure, release scope and traceability, release evidence, agent roster and model routing, Spec Kit file integrity and attribution, extension surfaces, key material in tracked and untracked files, and canonical docs safety and parity. `--with-speckit` additionally requires the core Spec Kit skills. `pnpm run test:tooling` runs positive and negative tests of the gate and sync scripts on temporary copies. `node scripts/sync-docs.mjs --check` and `node scripts/sync-agents.mjs --check` verify generated files. None of these proves engine behavior or deployed docs.
 
-`pnpm run check:scaffold`: after owner approves toolchains and installs dependencies, run Rust fmt/clippy/test/WASM target and TS typecheck. No production features exist. Rust toolchain and TypeScript versions remain provisional; approve exact pins and commit real lockfiles before product work. Do not report unavailable tools as passing. No GitHub Actions initially. No automatic push hooks with long-running checks. Run local gates explicitly before owner-approved pushes; hook policy may be evaluated later.
+`node scripts/check-all.mjs` is the canonical entry point, locally and in CI ([CI](ci.md)): frozen install, the quality gate (`check:scaffold`: gates above, tooling tests, rustfmt, Clippy, locked tests and builds, the WebAssembly build and TypeScript check) and the supply-chain checks (`check:supply-chain`). These check placeholders and tooling; no production features exist. Do not report unavailable tools or skipped tests as passing. No automatic push hooks.
 
 ## Future blocking gates (not implemented)
 
@@ -13,7 +13,7 @@
 | Core | unit, property, replay, boundary, bounded allocation, concurrency where applicable |
 | Interop | ABI compatibility, ownership, fuzzing, panic containment, differential fixtures |
 | Web | typecheck, installed package, Chromium/Firefox/WebKit, SSR, workers, lifecycle |
-| Mobile | Android/iOS build, integration and installed consumers, actual devices for performance |
+| CLI | clean install from staged artifacts on each claimed OS, command tests, no runtime dependency |
 | Performance | baseline/variant raw results, package sizes, approved latency/memory budgets |
 | Security | dependency licenses/advisories, unsafe review, synthetic data and privacy |
 | Documentation | generated references, website build, links, examples, Wiki parity |

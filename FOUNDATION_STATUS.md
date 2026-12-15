@@ -1,7 +1,9 @@
 # Foundation status
 
-Approved: Elshyn name, visual identity, personal GitHub repository, single complete first stable public release and broad cross-platform direction. The engineering scaffold is pre-implementation. The 13 feature IDs, 11 targets, exact exclusions, ADRs, license, budgets, toolchain pins and support versions need explicit C0/C1 approval. `LICENSE.proposed` is not an active license.
+C0 is **blocked** until the maintainer approves the reviewed candidate commit. C1 and product implementation are not authorized.
 
-Included: private Rust/TypeScript stubs, adapter/example/test scaffolds, 20 agents, 21 repository-local skills, local structural gate, proposed constitution, master spec/plan/tasks, canonical manual and generated site/Wiki Markdown. Website/Wiki are not built/deployed. No engine behavior, supported platform or performance is verified.
+Decided by the maintainer: name and visual identity (docs/brand.md), web-first 1.0.0 with seven targets (ADR-0010), constitution ratified, Apache-2.0 with DCO, maintainer-led governance, Windows x64 and Linux x64 as mandatory native platforms, GitHub Actions for validation (ADR-0011).
 
-Spec Kit official v1.5.0 initialization is a local setup step, not vendored. See docs/engineering/setup.md. The authoring environment lacks Rust, pnpm, Claude Code, Android/iOS toolchains and direct GitHub network access. Only available structural, syntax, docs parity and TS scaffold checks can be validated here. Full product gates are pending. No remote or package publication has occurred.
+Included: private Rust/TypeScript stubs, adapter/example/test scaffolds (mobile ones inactive), 20 project agents (four inactive), 21 project skills (two inactive), vendored Spec Kit v1.5.0, pinned toolchains and lockfiles, local gates with tooling tests, a validation workflow that has not run on GitHub, project permission rules, master spec/plan/tasks and canonical manual with generated site/Wiki Markdown. The website and Wiki are not built or deployed. No engine behavior, supported platform or performance is verified.
+
+Evidence is recorded under specs/001-foundation/evidence/. No push or package publication has occurred.

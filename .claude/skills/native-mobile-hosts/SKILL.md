@@ -1,8 +1,10 @@
 ---
 name: native-mobile-hosts
-description: "Use for Android/Kotlin or iOS/Swift host lifecycle, frames, executors and packaging."
+description: "DEFERRED (ADR-0010, do not delegate). Use for Android/Kotlin or iOS/Swift host lifecycle, frames, executors and packaging."
 ---
 # Native Mobile Hosts
+
+Mobile work is deferred to a provisional 2.0.0; keep this procedure for later.
 
 Read `AGENTS.md` and the relevant approved checkpoint before taking action. Until approval, produce proposals only.
 

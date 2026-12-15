@@ -1,6 +1,6 @@
 # ADR-0001: Independent lightweight runtime
 
-Status: Proposed
+Status: Accepted (maintainer, 2026-12-14).
 
 ## Context
 

@@ -36,3 +36,47 @@ xcuserdata/
 .env.*
 !.env.example
 !.env.*.example
+
+# Credentials and signing material
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.ppk
+secring.gpg
+id_rsa
+id_ecdsa
+id_dsa
+id_ed25519
+id_ecdsa_sk
+id_ed25519_sk
+.pgpass
+**/.aws/credentials
+*.kdbx
+.netrc
+_netrc
+.git-credentials
+.npmrc
+.pypirc
+.envrc
+*.env
+**/.cargo/credentials
+**/.cargo/credentials.toml
+credentials.json
+pub-credentials.json
+*service-account*.json
+key.properties
+local.properties
+
+# Trackable exceptions: placeholder templates and the root pnpm/npm settings file,
+# which is reviewed and must never hold a token. Key-like test fixtures get no
+# name-based exception: a maintainer adds a reviewed one with `git add -f`.
+!.env.example
+!.env.*.example
+!.npmrc.example
+!*.properties.example
+!/.npmrc

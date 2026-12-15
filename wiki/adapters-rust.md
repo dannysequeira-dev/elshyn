@@ -4,7 +4,7 @@ Status: design draft; not a working integration. No install commands or compatib
 
 ## Target and distribution
 
-Linux, Windows, macOS. Planned distribution: crates.io. Candidate source: crates/core; crates/native.
+Linux x64 and Windows x64 mandatory; macOS and ARM64 unverified. Planned distribution: crates.io. Candidate source: crates/core; crates/native.
 
 ## How it works
 
@@ -13,7 +13,7 @@ Rust explicit clock and executor; standalone/headless examples. The engine compu
 ## Integration and release acceptance
 
 1. Verify exact supported versions/ABIs, package install and initialization from a clean consumer.
-2. Explain capability discovery, strict/full vs fallback modes, error codes, cancellation and backpressure.
+2. Explain capability discovery, initialization errors, capability status, error codes, cancellation and backpressure.
 3. Document lifecycle, ownership, thread affinity, frame source, worker/executor semantics, subscriptions and disposal.
 4. Demonstrate scheduling, fixed/variable/grid virtualization, invalidation, resources, metrics and applicable host capabilities with runnable examples.
 5. Provide troubleshooting, performance evidence with environment and limits, API reference links, and all relevant conformance tests.

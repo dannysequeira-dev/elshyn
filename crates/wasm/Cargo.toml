@@ -2,7 +2,8 @@
 name = "elshyn-wasm"
 version.workspace = true
 edition.workspace = true
-publish = false
+publish.workspace = true
+license.workspace = true
 
 [lib]
 crate-type = ["cdylib", "rlib"]

@@ -5,7 +5,7 @@ Read `AGENTS.md`, `docs/constitution.md`, `docs/agent-workflow.md` and the activ
 - Main session coordinates and owns shared contracts, spec and integration. Delegate disjoint paths only. Use the relevant repo-local skills and named agents; use `/agents` to verify discovery. Prefer small bounded tasks, not a fleet of concurrent agents.
 - Spec Kit is the sole planning workflow; the master spec defines release completeness. Do not invent second roadmaps, edit the canonical constitution automatically, or silently change the active feature. See `docs/engineering/setup.md`.
 - Run the actual relevant gates, retain raw evidence and request independent review. Never report skipped/unavailable tests as passing; never claim measured performance without raw reproducible data.
-- Do not push, merge, publish, change permissions, deploy, install external plugins/extensions, or add GitHub Actions without explicit owner approval. No broad auto-approval or bypass mode.
+- Do not push, merge, publish, change permissions or repository settings, deploy, or install external plugins/extensions without explicit owner approval. GitHub Actions validation is authorized (ADR-0011); running it remotely still needs a maintainer push. No broad auto-approval or bypass mode.
 - Preserve `brand/` and `docs/brand.md` exactly unless owner requests a visual change. Product remains independent of all consumers. Write public docs and code in English.
 
 ## Model routing

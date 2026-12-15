@@ -7,31 +7,37 @@ Application -> framework adapter (optional) -> platform host -> transport/bindin
 | Layer | Responsibility | Boundary |
 | --- | --- | --- |
 | core (Rust) | deterministic scheduling decisions, budgets, virtual range indexes, dependency graph, resource policy, bounded metrics | inputs, time and configuration explicit; no host execution or unsafe |
-| wasm | wasm-bindgen bridge and generated glue | batched typed exchange, lazy initialization, no DOM |
+| wasm | WASM boundary (technique chosen at C1) | batched typed exchange, lazy initialization, no DOM |
 | ffi | versioned C ABI, opaque handles, buffers/status | isolate and audit all unsafe; no unwinding across ABI |
-| uniffi | generated Kotlin/Swift binding candidate | thin typed surface; benchmark against JNI/direct C; no algorithms |
 | native host | clock, executor and platform-independent native support as needed | host owns threads; no framework dependency |
-| web host | TypeScript, frame clock, visibility, observers, cooperative work, worker transport | import-safe SSR; no mandatory WASM at import or remote asset loader |
-| Android/iOS hosts | native frame, lifecycle, executor, capability and platform signal integration | Android Choreographer; iOS CADisplayLink; optional thermal/memory signals; never access UI off its allowed thread |
+| web host | TypeScript, frame clock, visibility, observers, cooperative work, worker transport | import-safe SSR; loads WASM on explicit initialization only; no engine logic; no remote asset loader |
 | framework adapters | idiomatic API, subscriptions, list/grid integration, lifecycle | depend only on stable public interfaces; no independent policies |
 | CLI, docs, examples | developer tooling | never linked into consumer runtime |
 
-Rust core modules: runtime, scheduler, policy, virtualization, reactivity, resources, metrics, contracts. Prefer safe Rust, std first, no external production core crates without ADR. Rust native + wasm32-unknown-unknown. Native ABIs use platform compiler toolchains, headers and generated bindings. A new transport does not redefine policy.
+Rust core modules: runtime, scheduler, policy, virtualization, reactivity, resources, metrics, contracts. Prefer safe Rust, std first, no external production core crates without ADR. Rust native + wasm32-unknown-unknown. The C ABI uses platform compiler toolchains and a versioned header. A new transport does not redefine policy.
 
 ## Execution model
 
 Collect bounded platform samples -> core receives explicit timestamps/capabilities -> core issues an execution plan (task IDs, budgets, priorities, ranges, invalidations) -> host runs registered cooperative steps on correct executor -> host reports results -> policy adjusts at bounded cadence. No promise to preempt arbitrary synchronous work. Host callback stays in host registry. Cross boundary by batches, not per list item or reactive dependency edge; avoid unnecessary copying and allocations. Never hold locks while calling foreign code.
 
-Worker execution is opt-in at runtime. Only registered transferable operations can run off-thread; UI updates return to main/UI executor. Use browser Worker/structured clone or transferable buffers, Dart isolates or native executors appropriate to the host. Avoid SharedArrayBuffer or isolation as default. Backpressure, fairness, cancellation, disposal and ordering must remain explicit in all modes. Backgrounding or thermal pressure changes future admission; never drop critical tasks implicitly.
+Worker execution is opt-in at runtime. Only registered transferable operations can run off-thread; UI updates return to main/UI executor. Use browser Worker/structured clone or transferable buffers, or native executors appropriate to the host. Avoid SharedArrayBuffer or isolation as default. Backpressure, fairness, cancellation, disposal and ordering must remain explicit in all modes. Backgrounding or thermal pressure changes future admission; never drop critical tasks implicitly.
 
 ## WASM and lightweight policy
 
-Rust is the authoritative full implementation. Benchmark simple TypeScript paths for low-cost orchestration and a bounded no-WASM fallback with explicit capability reporting. Do not maintain a second full engine in TS. Full web functionality is available on the declared WASM backend; strict initialization returns a typed error if it cannot be loaded. A caller may select the supported subset without WASM. Any optimized alternate backend must pass semantic differential fixtures for the capabilities it claims. No unconditional WASM startup, polling, worker or CDN.
+Rust is the single authoritative implementation of engine algorithms. Browser execution requires WebAssembly; there is no TypeScript engine subset and no no-WASM fallback. TypeScript is responsible for host integration, execution, lifecycle, observers and framework adapters. Initialization failures are explicit typed errors, never silent degradation. No WASM startup on import, no polling, no mandatory worker and no external CDN. When workers are unavailable, registered jobs run inline through the same engine; this is an execution choice, not a second engine.
+
+## Instances and ownership
+
+One portable engine implementation; runtime instances are independent and explicitly owned by their creator. No mandatory global singleton or global runtime registry. Ownership, threading, lifecycle, cancellation, memory and error semantics are explicit at every boundary. Framework adapters receive or create an instance through public API and must not bring a second copy of the engine into a consumer bundle; C1 defines how that is proven with installed packages (peer dependencies alone are not proof).
 
 ## Native interoperability
 
-React Native New Architecture uses typed Codegen/TurboModules and a narrow C++/JSI-to-C bridge only where measurements justify it. Flutter uses dart:ffi and build hooks/native assets; longer operations must not block the UI isolate. Kotlin and Swift use UniFFI as a candidate, not a requirement; compare generated code, JNA runtime cost, JNI/direct C alternatives and threading before accepting. Android AAR and iOS XCFramework/Swift package handle bundling separately. A single versioned semantic contract and shared replay vectors govern all bridges. Avoid JSON in hot paths; explicit lengths, bounds, numeric widths and ABI version. Native ABI safety is an independent release gate.
+The versioned C ABI is the preferred interoperability candidate and is not yet ratified. A single semantic contract and shared replay vectors govern all bridges. Avoid JSON in hot paths; use explicit lengths, bounds, numeric widths and ABI version. Native ABI safety is an independent release gate.
+
+## Portability
+
+The core and C ABI must not assume a browser, a desktop OS or a particular thread model, so that later mobile integrations remain possible. This is an architectural property, not a support claim. Mobile SDKs are deferred (ADR-0010).
 
 ## Packaging
 
-Cargo workspace, pnpm workspace for JS/docs, separate Gradle, SwiftPM and Dart tooling. Private manifest flags until explicit authorization. Rust, C, web and each adapter independently consumable. ESM/type declarations for JS, separate optional entrypoints, lazy asset loading, no global side effects. Android/iOS host utilities may be shared across mobile integrations where packaging and measurements support reuse; no mandatory RN/Flutter dependency for Kotlin/Swift. No forced dependency on optional CLI, docs or examples.
+Cargo workspace and pnpm workspace for JS/docs. Private manifest flags until explicit authorization. Rust, C, web and each adapter independently consumable. ESM/type declarations for JS, separate optional entrypoints, lazy asset loading, no global side effects. No forced dependency on optional CLI, docs or examples.

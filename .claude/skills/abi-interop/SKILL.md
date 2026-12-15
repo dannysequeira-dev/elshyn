@@ -1,6 +1,6 @@
 ---
 name: abi-interop
-description: "Use when working on WASM, C ABI, UniFFI, JSI or Dart FFI boundaries."
+description: "Use when working on WASM or C ABI boundaries (mobile bindings are deferred)."
 ---
 # Abi Interop
 
@@ -10,4 +10,4 @@ Verify ABI/version, numeric widths, handles/buffers ownership, bounds, error map
 
 Return changed paths or findings, mapped requirements, exact checks and outcomes, missing evidence and risks. Do not make external changes or report unverified results as passing.
 
-Use explicit version negotiation, fixed-width integers, validated lengths/alignment and opaque handles. Define who allocates/frees each buffer, thread affinity and destruction order; catch panics where appropriate, avoid UB even on invalid handles. Differential replay across Rust/WASM/native; fuzz malformed payloads. Read https://wasm-bindgen.github.io/wasm-bindgen/ and https://mozilla.github.io/uniffi-rs/ .
+Use explicit version negotiation, fixed-width integers, validated lengths/alignment and opaque handles. Define who allocates/frees each buffer, thread affinity and destruction order; catch panics where appropriate, avoid UB even on invalid handles. Differential replay across Rust/WASM/native; fuzz malformed payloads. Read https://wasm-bindgen.github.io/wasm-bindgen/ . UniFFI, JSI and Dart FFI apply only to deferred mobile work (ADR-0010).

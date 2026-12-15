@@ -1,2 +1,10 @@
 packages:
   - 'packages/*'
+# Supply-chain policy (docs/engineering/toolchain.md). Release age is 14 days, in minutes.
+minimumReleaseAge: 20160
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+# No dependency may run install scripts unless reviewed and listed here.
+strictDepBuilds: true
+allowBuilds: {}
+blockExoticSubdeps: true

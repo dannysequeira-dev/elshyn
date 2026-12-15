@@ -8,7 +8,7 @@
       "acceptance": "Explicit instances, initialization, capabilities, suspend/resume, disposal; idempotent cancellation and cleanup.",
       "checkpoint": "C2",
       "owner": "rust-core-engineer",
-      "acceptance_criteria": "AC01/AC02",
+      "acceptance_criteria": "AC01/AC02/AC10",
       "test_family": "T01-lifecycle",
       "evidence_required": "Create/dispose/recreate, suspend/resume, double cancel, no residual timers/handles/subscriptions.",
       "status": "pending"
@@ -38,7 +38,7 @@
     {
       "id": "F04",
       "name": "Virtualization",
-      "acceptance": "Fixed/variable size ranges, measured-size updates, stable keys and anchoring, horizontal/vertical and grid ranges, bounded adaptive overscan.",
+      "acceptance": "Fixed/variable size ranges, measured-size updates, stable item identity and scroll anchoring, horizontal/vertical and grid ranges, bounded adaptive overscan.",
       "checkpoint": "C2",
       "owner": "rust-core-engineer",
       "acceptance_criteria": "AC02/AC05",
@@ -50,8 +50,8 @@
       "id": "F05",
       "name": "Visibility and lifecycle",
       "acceptance": "Viewport, background, resize and lifecycle signals; never suppress critical work solely because hidden.",
-      "checkpoint": "C4/C6",
-      "owner": "web-runtime-engineer + native host owners",
+      "checkpoint": "C2/C3/C4",
+      "owner": "rust-core-engineer + interop-engineer + web-runtime-engineer",
       "acceptance_criteria": "AC02/AC04",
       "test_family": "T05-visibility",
       "evidence_required": "Hidden/background/foreground/resize transitions; critical work preserved, unavailable signals explicit.",
@@ -71,12 +71,12 @@
     {
       "id": "F07",
       "name": "Worker execution",
-      "acceptance": "Optional web workers and platform-appropriate executors/isolates, registered serializable compute, cancellation, bounded messages, inline cooperative fallback.",
-      "checkpoint": "C3/C4/C6",
-      "owner": "interop + host owners",
-      "acceptance_criteria": "AC02/AC03/AC04",
+      "acceptance": "Optional web workers and host-supplied native executors, registered serializable compute, cancellation, bounded messages, inline execution of registered jobs with the same engine when workers are unavailable.",
+      "checkpoint": "C3/C4",
+      "owner": "interop-engineer + web-runtime-engineer",
+      "acceptance_criteria": "AC02/AC03/AC04/AC10",
       "test_family": "T07-executors",
-      "evidence_required": "Registered jobs, saturation, transfer limits, cancellation, failure, UI affinity, inline fallback.",
+      "evidence_required": "Registered jobs, saturation, transfer limits, cancellation, failure, UI affinity, inline execution without workers.",
       "status": "pending"
     },
     {
@@ -93,7 +93,7 @@
     {
       "id": "F09",
       "name": "Local diagnostics",
-      "acceptance": "Opt-in exported metrics, bounded samples, traces/replay, capability and fallback reporting; no remote collection.",
+      "acceptance": "Opt-in exported metrics, bounded samples, traces/replay that state completeness, capability and backend-failure reporting; no remote collection.",
       "checkpoint": "C2/C7",
       "owner": "rust-core-engineer + tooling-engineer",
       "acceptance_criteria": "AC02/AC05/AC06",
@@ -105,9 +105,9 @@
       "id": "F10",
       "name": "Interop",
       "acceptance": "Native Rust, C ABI, WASM and host adapters, versioned wire contract, consistent errors/ownership, cross-language fixtures.",
-      "checkpoint": "C3/C8",
+      "checkpoint": "C3/C5/C8",
       "owner": "interop-engineer + security-reviewer",
-      "acceptance_criteria": "AC03",
+      "acceptance_criteria": "AC03/AC10",
       "test_family": "T10-interop",
       "evidence_required": "Version negotiation, cross-language replay, malformed input, unsafe lifetime/threading, buffer ownership and panic containment.",
       "status": "pending"
@@ -116,7 +116,7 @@
       "id": "F11",
       "name": "Distribution",
       "acceptance": "Installable independent packages, typed APIs, stable version and supported platform matrix, reproducible artifact evidence.",
-      "checkpoint": "C5/C6/C9",
+      "checkpoint": "C3/C4/C5/C9",
       "owner": "platform owners + release-auditor",
       "acceptance_criteria": "AC04/AC08",
       "test_family": "T11-packaging",
@@ -126,23 +126,23 @@
     {
       "id": "F12",
       "name": "Developer experience",
-      "acceptance": "Standalone diagnostics CLI, examples for every target, complete website/wiki/API docs, security/governance and release process.",
+      "acceptance": "Standalone diagnostics CLI (`elshyn`) distributed and installable by clean consumers, examples for every target, complete website/wiki/API docs, security/governance and release process.",
       "checkpoint": "C7/C9",
       "owner": "docs-engineer + tooling-engineer",
       "acceptance_criteria": "AC06/AC07/AC08",
       "test_family": "T12-dx",
-      "evidence_required": "CLI command tests, API coverage, all examples, site build, links, Wiki parity, versioning and launch checklist.",
+      "evidence_required": "CLI command tests, CLI clean install on each claimed OS, API coverage, all examples, site build, links, Wiki parity, versioning and launch checklist.",
       "status": "pending"
     },
     {
       "id": "F13",
       "name": "Graphics integration",
-      "acceptance": "Host-controlled game-loop/frame-budget reference example in Rust or web canvas; no renderer or engine-specific dependency.",
+      "acceptance": "Host-controlled game-loop/frame-budget reference example in Rust or web canvas with bounded work under changing frame cadence; no renderer or engine-specific dependency.",
       "checkpoint": "C7",
       "owner": "tooling-engineer",
-      "acceptance_criteria": "AC02/AC05",
+      "acceptance_criteria": "AC07/AC09",
       "test_family": "T13-game-loop",
-      "evidence_required": "Reference frame loop, bounded work and budgets under changing cadence; no renderer or engine dependency.",
+      "evidence_required": "Replayed cadence traces show admitted work within budget, bounded queue and recovery, identical decisions, and no renderer or engine dependency.",
       "status": "pending"
     }
   ],
@@ -150,7 +150,7 @@
     {
       "id": "rust",
       "name": "Rust native",
-      "scope": "Linux, Windows, macOS",
+      "scope": "Linux x64, Windows x64 (mandatory); macOS and ARM64 unverified candidates",
       "paths": "crates/core; crates/native",
       "distribution": "crates.io",
       "host": "Rust explicit clock and executor; standalone/headless examples.",
@@ -180,12 +180,15 @@
         "F11": "required-within-declared-host",
         "F12": "project-level",
         "F13": "project-level"
-      }
+      },
+      "support_kinds": [
+        "native-os"
+      ]
     },
     {
       "id": "c-abi",
       "name": "C ABI",
-      "scope": "Linux, Windows, macOS; mobile ABIs as required by adapters",
+      "scope": "Linux x64, Windows x64 (mandatory); macOS and ARM64 unverified candidates",
       "paths": "crates/ffi; bindings/c",
       "distribution": "GitHub Release + header",
       "host": "C99 consumer; stable opaque handles, status codes, ownership and batched input/output.",
@@ -215,15 +218,18 @@
         "F11": "required-within-declared-host",
         "F12": "project-level",
         "F13": "project-level"
-      }
+      },
+      "support_kinds": [
+        "native-os"
+      ]
     },
     {
       "id": "web",
-      "name": "Vanilla JS/TS",
-      "scope": "Chromium, Firefox, WebKit; mobile browser validation",
+      "name": "WebAssembly and Vanilla JS/TS",
+      "scope": "Chromium, Firefox, WebKit; a mobile browser claim requires physical-device evidence",
       "paths": "packages/web; crates/wasm",
       "distribution": "npm",
-      "host": "Browser host; requestAnimationFrame and feature-detected observers; optional WASM with explicit fallback capabilities.",
+      "host": "Browser host usable from any web framework; requestAnimationFrame and feature-detected observers; WASM engine required, with typed initialization errors.",
       "evidence": [
         "contract-fixtures",
         "lifecycle-cancellation",
@@ -251,7 +257,11 @@
         "F12": "project-level",
         "F13": "project-level"
       },
-      "backend_note": "Full WASM backend; explicitly bounded no-WASM subset fixed at C1."
+      "backend_note": "WASM engine required; no alternative engine.",
+      "support_kinds": [
+        "desktop-browser",
+        "mobile-browser"
+      ]
     },
     {
       "id": "react",
@@ -287,7 +297,11 @@
         "F12": "project-level",
         "F13": "project-level"
       },
-      "backend_note": "Inherits verified web backend and explicit fallback capability limits."
+      "backend_note": "Inherits the web WASM backend and its typed initialization errors.",
+      "support_kinds": [
+        "desktop-browser",
+        "mobile-browser"
+      ]
     },
     {
       "id": "vue",
@@ -323,7 +337,11 @@
         "F12": "project-level",
         "F13": "project-level"
       },
-      "backend_note": "Inherits verified web backend and explicit fallback capability limits."
+      "backend_note": "Inherits the web WASM backend and its typed initialization errors.",
+      "support_kinds": [
+        "desktop-browser",
+        "mobile-browser"
+      ]
     },
     {
       "id": "svelte",
@@ -359,7 +377,11 @@
         "F12": "project-level",
         "F13": "project-level"
       },
-      "backend_note": "Inherits verified web backend and explicit fallback capability limits."
+      "backend_note": "Inherits the web WASM backend and its typed initialization errors.",
+      "support_kinds": [
+        "desktop-browser",
+        "mobile-browser"
+      ]
     },
     {
       "id": "angular",
@@ -395,158 +417,96 @@
         "F12": "project-level",
         "F13": "project-level"
       },
-      "backend_note": "Inherits verified web backend and explicit fallback capability limits."
-    },
-    {
-      "id": "react-native",
-      "name": "React Native",
-      "scope": "Android and iOS, New Architecture",
-      "paths": "packages/react-native; native/",
-      "distribution": "npm",
-      "host": "Codegen/TurboModules with narrow JSI/C++ bridge only when justified; host JS/UI threads stay distinct.",
-      "evidence": [
-        "contract-fixtures",
-        "lifecycle-cancellation",
-        "overload-and-bounds",
-        "feature-capabilities",
-        "packaging-clean-install",
-        "runnable-example",
-        "documentation",
-        "benchmark-evidence",
-        "platform-compatibility"
-      ],
-      "status": "pending",
-      "feature_mapping": {
-        "F01": "required-within-declared-host",
-        "F02": "required-within-declared-host",
-        "F03": "required-within-declared-host",
-        "F04": "required-within-declared-host",
-        "F05": "required-within-declared-host",
-        "F06": "required-within-declared-host",
-        "F07": "required-within-declared-host",
-        "F08": "required-within-declared-host",
-        "F09": "required-within-declared-host",
-        "F10": "required-within-declared-host",
-        "F11": "required-within-declared-host",
-        "F12": "project-level",
-        "F13": "project-level"
-      }
-    },
-    {
-      "id": "flutter",
-      "name": "Flutter",
-      "scope": "Android and iOS",
-      "paths": "packages/flutter; native/",
-      "distribution": "pub.dev",
-      "host": "Dart FFI with native assets/build hooks; frame/lifecycle integration, isolates for longer work.",
-      "evidence": [
-        "contract-fixtures",
-        "lifecycle-cancellation",
-        "overload-and-bounds",
-        "feature-capabilities",
-        "packaging-clean-install",
-        "runnable-example",
-        "documentation",
-        "benchmark-evidence",
-        "platform-compatibility"
-      ],
-      "status": "pending",
-      "feature_mapping": {
-        "F01": "required-within-declared-host",
-        "F02": "required-within-declared-host",
-        "F03": "required-within-declared-host",
-        "F04": "required-within-declared-host",
-        "F05": "required-within-declared-host",
-        "F06": "required-within-declared-host",
-        "F07": "required-within-declared-host",
-        "F08": "required-within-declared-host",
-        "F09": "required-within-declared-host",
-        "F10": "required-within-declared-host",
-        "F11": "required-within-declared-host",
-        "F12": "project-level",
-        "F13": "project-level"
-      }
-    },
-    {
-      "id": "kotlin",
-      "name": "Kotlin / Android",
-      "scope": "Android; physical arm64 and emulator ABI",
-      "paths": "packages/kotlin; crates/uniffi",
-      "distribution": "Maven Central / AAR",
-      "host": "UniFFI candidate; Kotlin wrapper and Compose/View examples; compare JNI/JNA cost.",
-      "evidence": [
-        "contract-fixtures",
-        "lifecycle-cancellation",
-        "overload-and-bounds",
-        "feature-capabilities",
-        "packaging-clean-install",
-        "runnable-example",
-        "documentation",
-        "benchmark-evidence",
-        "platform-compatibility"
-      ],
-      "status": "pending",
-      "feature_mapping": {
-        "F01": "required-within-declared-host",
-        "F02": "required-within-declared-host",
-        "F03": "required-within-declared-host",
-        "F04": "required-within-declared-host",
-        "F05": "required-within-declared-host",
-        "F06": "required-within-declared-host",
-        "F07": "required-within-declared-host",
-        "F08": "required-within-declared-host",
-        "F09": "required-within-declared-host",
-        "F10": "required-within-declared-host",
-        "F11": "required-within-declared-host",
-        "F12": "project-level",
-        "F13": "project-level"
-      }
-    },
-    {
-      "id": "swift",
-      "name": "Swift / iOS",
-      "scope": "iOS devices and simulators",
-      "paths": "packages/swift; crates/uniffi",
-      "distribution": "Swift Package Manager + XCFramework",
-      "host": "UniFFI candidate or direct C import; SwiftUI/UIKit examples, MainActor-safe integration.",
-      "evidence": [
-        "contract-fixtures",
-        "lifecycle-cancellation",
-        "overload-and-bounds",
-        "feature-capabilities",
-        "packaging-clean-install",
-        "runnable-example",
-        "documentation",
-        "benchmark-evidence",
-        "platform-compatibility"
-      ],
-      "status": "pending",
-      "feature_mapping": {
-        "F01": "required-within-declared-host",
-        "F02": "required-within-declared-host",
-        "F03": "required-within-declared-host",
-        "F04": "required-within-declared-host",
-        "F05": "required-within-declared-host",
-        "F06": "required-within-declared-host",
-        "F07": "required-within-declared-host",
-        "F08": "required-within-declared-host",
-        "F09": "required-within-declared-host",
-        "F10": "required-within-declared-host",
-        "F11": "required-within-declared-host",
-        "F12": "project-level",
-        "F13": "project-level"
-      }
+      "backend_note": "Inherits the web WASM backend and its typed initialization errors.",
+      "support_kinds": [
+        "desktop-browser",
+        "mobile-browser"
+      ]
     }
   ],
   "required_release_evidence": [
+    "approved-scope-adr-contracts",
     "all-required-feature-tests",
     "all-platform-checks",
     "cross-language-replay",
     "ffi-safety-review",
+    "browser-tests",
     "reproducible-benchmarks",
+    "performance-and-size-budgets-met",
     "dependency-and-license-audit",
-    "docs-site-and-wiki-parity",
+    "security-review",
+    "locked-reproducible-builds",
     "package-installation",
+    "cli-clean-install",
+    "api-reference-coverage",
+    "docs-site-and-wiki-parity",
+    "link-checks",
+    "final-branding-license-contacts",
+    "artifact-manifest",
+    "sbom",
+    "checksums",
+    "provenance",
+    "release-notes",
     "maintainer-release-approval"
-  ]
+  ],
+  "release_scope": "web-first and platform-independent; binding maintainer decision 2026-12-14 (ADR-0010)",
+  "deferred_targets": [
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "release": "2.0.0 (provisional)",
+      "status": "deferred"
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "release": "2.0.0 (provisional)",
+      "status": "deferred"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin / Android",
+      "release": "2.0.0 (provisional)",
+      "status": "deferred"
+    },
+    {
+      "id": "swift",
+      "name": "Swift / iOS",
+      "release": "2.0.0 (provisional)",
+      "status": "deferred"
+    }
+  ],
+  "support_dimensions": {
+    "architectural-portability": "The core builds without host assumptions. A design property, not a support claim.",
+    "native-os": "Rust, C ABI and CLI on an operating system and architecture with recorded evidence.",
+    "desktop-browser": "A desktop browser engine and version with recorded evidence.",
+    "mobile-browser": "A mobile browser on a physical device with recorded evidence; otherwise not claimed.",
+    "native-mobile-sdk": "Not part of 1.0.0."
+  },
+  "deliverables": [
+    {
+      "id": "cli",
+      "name": "Standalone diagnostics CLI",
+      "features": [
+        "F09",
+        "F12"
+      ],
+      "checkpoint": "C7/C9",
+      "scope": "Linux x64, Windows x64 (mandatory); macOS and ARM64 unverified candidates",
+      "distribution": "crates.io and GitHub Release binaries (proposed)",
+      "evidence": [
+        "command-tests",
+        "packaging-clean-install",
+        "runtime-independence",
+        "documentation"
+      ],
+      "status": "pending",
+      "command": "elshyn"
+    }
+  ],
+  "web_backend": {
+    "engine": "wasm",
+    "fallback": "none",
+    "initialization": "Explicit typed errors; no silent degradation, no external CDN, SSR-safe import."
+  }
 }

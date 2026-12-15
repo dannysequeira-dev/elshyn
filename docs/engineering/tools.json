@@ -1,0 +1,54 @@
+{
+  "gitleaks": {
+    "version": "8.30.1",
+    "released": "2026-03-21",
+    "binary": "gitleaks",
+    "win32-x64": {
+      "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip",
+      "sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+    },
+    "linux-x64": {
+      "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz",
+      "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    }
+  },
+  "actionlint": {
+    "version": "1.7.12",
+    "released": "2026-03-30",
+    "binary": "actionlint",
+    "win32-x64": {
+      "url": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_windows_amd64.zip",
+      "sha256": "6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9"
+    },
+    "linux-x64": {
+      "url": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz",
+      "sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+    }
+  },
+  "cargo-deny": {
+    "version": "0.22.2",
+    "released": "2026-11-27",
+    "binary": "cargo-deny",
+    "win32-x64": {
+      "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-pc-windows-msvc.tar.gz",
+      "sha256": "da696b3647f5a661d599807cadb13ed120e56fb421ee3ef113082c274194572c"
+    },
+    "linux-x64": {
+      "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf"
+    }
+  },
+  "pnpm": {
+    "version": "12.16.1",
+    "released": "2026-10-27",
+    "binary": "pnpm",
+    "win32-x64": {
+      "url": "https://github.com/pnpm/pnpm/releases/download/v12.16.1/pnpm-win32-x64.zip",
+      "sha256": "253cd5caa8cdf3859a92995bdf1819d3b433690157616cc372af00d22eb0c6a4"
+    },
+    "linux-x64": {
+      "url": "https://github.com/pnpm/pnpm/releases/download/v12.16.1/pnpm-linux-x64.tar.gz",
+      "sha256": "565ff81174a14f6f7bd5d84c1b17e51031a80230d370a1fe24be5d16bd02a825"
+    }
+  }
+}

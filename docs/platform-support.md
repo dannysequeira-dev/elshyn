@@ -1,21 +1,55 @@
-# Official platform support - proposed
+# Official platform support
 
-All entries are release blockers; none is implemented or tested in this foundation. Exact minimum/current versions, ABIs, browser/OS combinations, and device requirements are approved at C0/C1. Do not conflate language binding generation, successful compilation, emulator execution and real-device behavior.
+All entries below are release blockers; none is implemented or tested in this foundation. Do not conflate successful compilation with tested support.
+
+## Kinds of support
+
+| Kind | Meaning |
+| --- | --- |
+| architectural portability | The core builds without host assumptions. A design property, not a support claim. |
+| native os | Rust, C ABI and CLI on an operating system and architecture with recorded evidence. |
+| desktop browser | A desktop browser engine and version with recorded evidence. |
+| mobile browser | A mobile browser on a physical device with recorded evidence; otherwise not claimed. |
+| native mobile sdk | Not part of 1.0.0. |
+
+## Targets
 
 | Target | Declared environment | Distribution | Host integration |
 | --- | --- | --- | --- |
-| Rust native | Linux, Windows, macOS | crates.io | Rust explicit clock and executor; standalone/headless examples. |
-| C ABI | Linux, Windows, macOS; mobile ABIs as required by adapters | GitHub Release + header | C99 consumer; stable opaque handles, status codes, ownership and batched input/output. |
-| Vanilla JS/TS | Chromium, Firefox, WebKit; mobile browser validation | npm | Browser host; requestAnimationFrame and feature-detected observers; optional WASM with explicit fallback capabilities. |
+| Rust native | Linux x64, Windows x64 (mandatory); macOS and ARM64 unverified candidates | crates.io | Rust explicit clock and executor; standalone/headless examples. |
+| C ABI | Linux x64, Windows x64 (mandatory); macOS and ARM64 unverified candidates | GitHub Release + header | C99 consumer; stable opaque handles, status codes, ownership and batched input/output. |
+| WebAssembly and Vanilla JS/TS | Chromium, Firefox, WebKit; a mobile browser claim requires physical-device evidence | npm | Browser host usable from any web framework; requestAnimationFrame and feature-detected observers; WASM engine required, with typed initialization errors. |
 | React | Supported browser matrix | npm | Subscriptions and lifecycle cleanup; SSR import-safe; strict-mode mount/unmount. |
 | Vue | Supported browser matrix | npm | Composable lifecycle and shallow subscriptions; no global singleton. |
-| Svelte | Supported browser matrix | npm | Stores/runes integration selected at C0; unsubscribe and cleanup. |
-| Angular | Supported browser matrix | npm | Injectable instance and destruction; avoid change-detection churn; choose zone/zoneless support at C0. |
-| React Native | Android and iOS, New Architecture | npm | Codegen/TurboModules with narrow JSI/C++ bridge only when justified; host JS/UI threads stay distinct. |
-| Flutter | Android and iOS | pub.dev | Dart FFI with native assets/build hooks; frame/lifecycle integration, isolates for longer work. |
-| Kotlin / Android | Android; physical arm64 and emulator ABI | Maven Central / AAR | UniFFI candidate; Kotlin wrapper and Compose/View examples; compare JNI/JNA cost. |
-| Swift / iOS | iOS devices and simulators | Swift Package Manager + XCFramework | UniFFI candidate or direct C import; SwiftUI/UIKit examples, MainActor-safe integration. |
+| Svelte | Supported browser matrix | npm | Public store contract as the baseline, Svelte 5 runes where appropriate; unsubscribe and cleanup. |
+| Angular | Supported browser matrix | npm | Zoneless first, with tested Zone.js compatibility; injectable instance and destruction; avoid change-detection churn. |
 
-For each adapter: common fixtures; initialization; lifecycle; cancellation and overload; range/invalidation/worker/resource capability contract; error mapping; import/install from isolated consumer; clean disposal; measured package/runtime overhead; runnable example; documentation; tested environment declaration. Each required feature must have a mapping (supported via host/backend or a specifically approved host restriction). A host-specific API missing on a device must not falsify metrics or silently drop tasks.
+Deliverable: Standalone diagnostics CLI (`elshyn`), Linux x64, Windows x64 (mandatory); macOS and ARM64 unverified candidates, via crates.io and GitHub Release binaries (proposed).
 
-C0/C1 decisions: native ABI list (Android arm64-v8a and x86_64 emulator candidates; iOS arm64 devices and declared simulator slices); min OS, NDK, Xcode, RN New Architecture, Flutter, Gradle/JDK, SwiftPM and framework versions; physical low/mid-tier Android and iPhone access; desktop runners for Rust/C ABI. macOS with Xcode is necessary for iOS release builds/testing; Linux/WSL alone cannot establish this evidence. Flutter Web/desktop, KMP and other unsupported targets are excluded unless scope is explicitly amended before approval.
+For each target: common fixtures; initialization; lifecycle; cancellation and overload; range/invalidation/worker/resource capability contract; error mapping; import/install from isolated consumer; clean disposal; measured package/runtime overhead; runnable example; documentation; tested environment declaration. Each required feature must have a mapping (supported via host/backend or a specifically approved host restriction). A host-specific API missing on a device must not falsify metrics or silently drop tasks.
+
+## Verification platforms
+
+- Native, mandatory: Windows x64 and Linux x64.
+- Native, compatibility candidates: macOS Intel, macOS ARM64, Linux ARM64 and Windows ARM64. Each becomes supported only after successful verification and maintainer approval.
+- Browsers: integration tests on Chromium, Firefox and WebKit. A WebKit automation result does not establish Safari compatibility.
+- Mobile browser support is separate from native mobile SDK support and is claimed only with physical-device evidence. No mobile toolchain or package is part of 1.0.0.
+
+## Declared versions
+
+Targets to be verified at C5; none is tested yet. The release records the exact versions that were.
+
+| Environment | Declared |
+| --- | --- |
+| Chrome and Edge | current and previous stable major at release |
+| Firefox | current stable and current ESR |
+| Safari | claimed only after tests in real Safari, then current and previous major |
+| React | 18.3 and 19 |
+| Vue | 3.5 |
+| Svelte | 5 |
+| Angular | 21 and 22 |
+| Node for tooling and SSR import | the repository pin; the minimum for published packages is set at C1 |
+
+Every browser needs WebAssembly. Without module workers the engine runs inline.
+
+Deferred to a provisional 2.0.0: React Native, Flutter, Kotlin/Android and Swift/iOS (see product-scope.md and ADR-0010).

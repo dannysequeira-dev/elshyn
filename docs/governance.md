@@ -1,9 +1,21 @@
-# Governance and release checklist
+# Governance
 
-Proposed model: maintainer-led at first, with technical decisions documented in issues and ADRs. Grant additional maintainers permissions based on sustained contributions and review. Maintain an alternate conduct escalation route with conflict-of-interest handling. No implied affiliation with Apache Software Foundation or any consumer application.
+Maintainer-led. The maintainer, [@dannysequeira-dev](https://github.com/dannysequeira-dev), owns technical, security, conduct and release decisions during initial development. Technical decisions are recorded in issues and ADRs. Additional maintainers gain permissions through sustained contribution and review. No implied affiliation with the Apache Software Foundation or any consumer application.
 
-Proposed software license: Apache-2.0 (explicit contributor patent grant; commercial use permitted subject to terms). The owner must approve this choice and rights/attribution, rename `LICENSE.proposed` to `LICENSE`, set package metadata, decide whether NOTICE is needed, and review third-party licenses. Contributor Covenant 3.0 is a separate community document with its own CC BY-SA 4.0 license; do not relicense that text as Apache-2.0. DCO sign-off is proposed, not mandatory until approved. No CLA or copyright assignment by default.
+## Licensing
 
-Before any public launch: confirm name and namespace availability (GitHub, npm, crates.io, pub.dev, Maven Central, Swift package identity, domain, relevant trademark checks); choose copyright holder; approve brand; set private security and conduct contacts; adopt final policies; confirm the coordinated 1.0.0 release and support matrix; run all approved gates; review license and dependency notices; verify package exports, size and docs; record benchmark limitations; approve remote and publishing workflow. No fake email addresses or links. No automatic publishing in this draft.
+- Project code: Apache-2.0 ([LICENSE](../LICENSE)). Daniel Ricardo Sequeira Campos is the individual copyright holder for his own contributions, subject to existing third-party rights.
+- Contributions: [DCO 1.1](../DCO) sign-off; no CLA, no copyright assignment.
+- Name and visual identity: [brand policy](brand-policy.md).
+- Third-party material: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) and, for each distributed artifact, its own license and notice files.
+- Dependencies: the permissive allowlist in [deny.toml](../deny.toml); exceptions are reviewed and recorded per package.
 
-Single-release policy: `release-policy.md`; complete docs website and GitHub Wiki are mandatory. No public incomplete releases. All registry actions require explicit maintainer approval.
+## Approvals
+
+Checkpoint approval is described in [permissions](engineering/permissions.md). Push, merge, tags, releases, publication and repository settings are reserved for the maintainer.
+
+## Open before external contributions or public launch
+
+Private security reporting enabled and tested; conduct contact and an independent alternate; trademark and domain checks; namespace reservation; support matrix confirmed with evidence; release automation approved. No fake addresses or links.
+
+Single-release policy: [release-policy.md](release-policy.md). The complete documentation website and GitHub Wiki are mandatory.

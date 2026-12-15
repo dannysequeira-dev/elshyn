@@ -1,5 +1,5 @@
 # ADR-0003: Modular multiplatform workspace
 
-Status: Proposed
+Status: Accepted (maintainer, 2026-12-14). Package boundaries are confirmed by measurement at C1 and C5.
 
-Use one repository with Cargo and pnpm workspaces plus native Gradle, SwiftPM and Dart tooling. Core, WASM, C ABI and candidate UniFFI have narrow boundaries; optional platform adapters are separate deliverables. All listed official targets ship in the single public release. Separate package boundaries only for distribution, dependency, platform or measured size needs. No framework dependency in core; no CLI/docs dependency in consumer packages.
+Use one repository with Cargo and pnpm workspaces. Core, WASM and C ABI have narrow boundaries; framework adapters are separate deliverables. All official targets in the release matrix ship in the single public release. Separate package boundaries only for distribution, dependency, platform or measured size needs. No framework dependency in core; no CLI/docs dependency in consumer packages. Mobile scaffolds stay in the tree, inactive (ADR-0010).

@@ -1,6 +1,6 @@
 # ADR-0005: Local-first quality and release
 
-Status: Proposed
+Status: Superseded by ADR-0011 (2026-12-14).
 
 ## Context
 

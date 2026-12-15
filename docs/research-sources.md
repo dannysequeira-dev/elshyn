@@ -1,5 +1,7 @@
 # Design references (reviewed for proposal)
 
+The Android, iOS, React Native, Flutter and UniFFI references apply to deferred mobile work only (ADR-0010).
+
 - Mozilla UniFFI: https://mozilla.github.io/uniffi-rs/ ; Kotlin Gradle/JNA considerations: https://mozilla.github.io/uniffi-rs/next/kotlin/gradle.html
 - React Native native modules: https://reactnative.dev/docs/turbo-native-modules-introduction
 - Flutter native FFI: https://docs.flutter.dev/interop/bind-native-code

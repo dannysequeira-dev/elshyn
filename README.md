@@ -21,23 +21,22 @@ Elshyn helps applications adapt the workloads they explicitly delegate to the en
 - Adaptive budgets, workload admission and frame pacing support.
 - Fixed/variable list and grid virtualization, visibility and granular invalidation.
 - Optional workers/executors, resource prioritization, local diagnostics and deterministic replay.
-- Cross-platform bindings, standalone CLI, complete documentation and reproducible benchmarks.
+- Portable C ABI and WebAssembly, standalone CLI, complete documentation and reproducible benchmarks.
 
 See [scope and exclusions](docs/product-scope.md), [architecture](docs/architecture.md), [public contract](docs/api-contract.md) and [release matrix](docs/release-matrix.json).
 
 ## Planned integrations
 
+Web-first and platform-independent. All thirteen capability areas ship together in 1.0.0.
+
 | Target | Intended distribution |
 | --- | --- |
-| Rust / C ABI | crates.io / native artifacts |
-| JavaScript / TypeScript | npm |
-| React, Vue, Svelte, Angular | npm |
-| React Native (Android/iOS) | npm |
-| Flutter (Android/iOS) | pub.dev |
-| Kotlin (Android) | Maven Central |
-| Swift (iOS) | Swift Package Manager |
+| Native Rust | crates.io |
+| Portable C ABI | GitHub Release with header |
+| WebAssembly and vanilla JavaScript/TypeScript, usable from any web framework | npm |
+| React, Vue, Angular, Svelte | npm |
 
-Exact versions, ABI slices and support constraints require approval and platform tests. See [platform support](docs/platform-support.md). No installation commands for consumers until verified.
+React Native, Flutter, Kotlin/Android and Swift/iOS are deferred to a later mobile release (provisionally 2.0.0). Exact versions and support constraints require approval and platform tests. See [platform support](docs/platform-support.md). No installation commands for consumers until verified.
 
 ## Engineering
 
@@ -54,7 +53,7 @@ Run `node scripts/check-foundation.mjs` for a dependency-free structural check (
 
 [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Governance](docs/governance.md) · [Changelog](CHANGELOG.md)
 
-License: Apache-2.0 proposed, pending explicit owner approval. `LICENSE.proposed` is not an operative license grant. This project is intended to be open source but has not been licensed or released yet.
+License: [Apache-2.0](LICENSE), with [DCO](DCO) sign-off for contributions. The name and logos follow the [brand policy](docs/brand-policy.md). Nothing has been released yet.
 
 [Brand guidelines](docs/brand.md) · [Brand assets](brand/README.md)
 

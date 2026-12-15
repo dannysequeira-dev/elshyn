@@ -1,8 +1,10 @@
 ---
 name: cross-platform-mobile
-description: "Use for React Native or Flutter integration and packaging."
+description: "DEFERRED (ADR-0010, do not delegate). Use for React Native or Flutter integration and packaging."
 ---
 # Cross Platform Mobile
+
+Mobile work is deferred to a provisional 2.0.0; keep this procedure for later.
 
 Read `AGENTS.md` and the relevant approved checkpoint before taking action. Until approval, produce proposals only.
 

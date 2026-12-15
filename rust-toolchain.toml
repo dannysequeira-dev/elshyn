@@ -1,6 +1,6 @@
-# Provisional; replace stable with an approved exact release at C0.
+# Exact pin; update only with a recorded release-age and compatibility check.
 [toolchain]
-channel = "stable"
+channel = "1.100.1"
 profile = "minimal"
 components = ["rustfmt", "clippy"]
 targets = ["wasm32-unknown-unknown"]

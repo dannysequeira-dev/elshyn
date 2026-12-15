@@ -1,39 +1,21 @@
 # Developer setup and Spec Kit
 
-Foundation only. Node.js 22+ and Git suffice for the dependency-free structural gate. Production code, toolchain pins, native SDKs, actual package names and lockfiles remain approval tasks. The current Rust and web manifests are private nonfunctional stubs. No runtime dependency installations required for the foundation.
+Foundation only. Node.js (`.node-version`) and Git suffice for the structural gate. The full checks need the toolchain in `rust-toolchain.toml` and run with `node scripts/check-all.mjs`; see [toolchain](toolchain.md) and [CI](ci.md). Toolchains are pinned and lockfiles committed. The Rust and web manifests are private nonfunctional stubs with no runtime dependencies. Native SDKs and package names remain open.
 
-## Install official Spec Kit (maintainer, local machine)
+## Spec Kit
 
-1. Start on a clean committed foundation branch. Verify `git status --short`. Do not run on an unreviewed dirty tree.
-2. Install uv from https://docs.astral.sh/uv/getting-started/installation/ if needed, and ensure Claude Code is present (`claude --version`). Use PowerShell 7+ on Windows. The pinned upstream release is v1.5.0, documented at https://github.com/github/spec-kit/releases/tag/v1.5.0 .
-3. Install and check CLI:
+Spec Kit v1.5.0 is already initialized and vendored in this repository (`.specify/` and `.claude/skills/speckit-*`). Do not re-run `specify init` or install extensions or presets without maintainer approval: it can overwrite tracked files. The foundation gate checks every vendored file against `docs/engineering/speckit-integrity.json`, whose hashes come from an independent regeneration with the pinned CLI.
+
+To install the matching CLI on another machine, pin the verified upstream commit, not the movable tag:
 
 ```powershell
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.5.0
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@5e688358d1b016b4ea9ff0c06d463e0a526bdecf
 specify version
-specify init --help
 ```
 
-If an older uv tool is present, review `uv tool list` and deliberately replace it using the same pinned install command with `--force`. Do not assume `--ai` is the current syntax.
+The commit pin covers `specify-cli` itself. Its Python dependencies resolve at install time without a pin or age check; record them with a constraints file at C1.
 
-4. Initialize into the existing committed repository (PowerShell variant):
-
-```powershell
-specify init --here --force --integration claude --script ps
-```
-
-On Linux/macOS choose `--script sh`; choose one canonical script variant per initialization, not repeated overwrite on each host. Inspect `git status --short` and `git diff`; `--force` allows collisions with existing files. Restore only unexpectedly changed tracked files from the committed baseline after review; preserve `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/constitution.md`, `specs/001-foundation/`, and brand. The official tool manages `.specify/` and `speckit-*` skills; our skills are separately named. Do not install extensions automatically. Git extension is opt-in; use normal Git unless maintainers adopt it.
-
-5. Copy the canonical constitution after initialization (still marked proposed until owner approval):
-
-```powershell
-New-Item -ItemType Directory -Force .specify/memory | Out-Null
-Copy-Item docs/constitution.md .specify/memory/constitution.md -Force
-node scripts/check-foundation.mjs --with-speckit
-specify check
-```
-
-6. Review generated paths, diff and tool version; commit Spec Kit as a separate change. `specify check` is a tool check, not product validation. Do not publish any package.
+An approved upgrade is a separate reviewed change that updates the files, the integrity manifest (regenerate into an empty directory and compare, as recorded in the manifest) and THIRD_PARTY_NOTICES.md together.
 
 ## Claude workflow
 

@@ -1,6 +1,6 @@
 # ADR-0006: Privacy and resource safety
 
-Status: Proposed
+Status: Accepted (maintainer, 2026-12-14).
 
 ## Context
 

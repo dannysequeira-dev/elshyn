@@ -1,0 +1,73 @@
+# Validation only: no publishing, signing, secrets or write permissions. Logic lives in scripts/, not here.
+name: CI
+
+on:
+  push:
+    branches: [main, 'chore/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the secret scan covers history
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      # Only download archives are cached; every use verifies them against docs/engineering/tools.json.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .artifacts/tool-archives
+          key: tools-${{ runner.os }}-${{ hashFiles('docs/engineering/tools.json') }}
+      - name: Run all checks
+        run: node scripts/check-all.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs-${{ matrix.os }}
+          path: .artifacts/logs/
+          include-hidden-files: true
+          retention-days: 7
+
+  # Candidate platforms: informative until verified and approved. No support is claimed from a pass.
+  compatibility:
+    name: compatibility (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-15, ubuntu-24.04-arm, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Run the Rust scaffold gate
+        run: node scripts/check-quality.mjs --rust-only

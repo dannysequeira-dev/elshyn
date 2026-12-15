@@ -1,0 +1,4 @@
+# History-only false positives, reviewed like fixtures. Each entry names one commit, file, rule and line,
+# so it cannot hide anything in the working tree. Both are the F04 wording "stable keys and anchoring".
+22204feed4561231cab6dd3ce9403849b386bde9:docs/product-scope.md:generic-api-key:16
+22204feed4561231cab6dd3ce9403849b386bde9:docs/release-matrix.json:generic-api-key:41

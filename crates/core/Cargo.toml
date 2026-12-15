@@ -2,6 +2,7 @@
 name = "elshyn-core"
 version.workspace = true
 edition.workspace = true
-publish = false
+publish.workspace = true
+license.workspace = true
 
 [dependencies]

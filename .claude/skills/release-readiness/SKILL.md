@@ -10,4 +10,4 @@ Read release policy and matrix; verify all evidence, clean installed examples, d
 
 Return changed paths or findings, mapped requirements, exact checks and outcomes, missing evidence and risks. Do not make external changes or report unverified results as passing.
 
-Check all F01-F13 and eleven target rows, raw platform evidence, clean-install packages, signed approval, reproducible artifacts, docs parity and incident/recovery runbook. Release status must remain blocked on any required missing evidence.
+Check all F01-F13 and seven target rows, the CLI deliverable, raw platform evidence, clean-install packages, signed approval, reproducible artifacts, docs parity and incident/recovery runbook. Release status must remain blocked on any required missing evidence.

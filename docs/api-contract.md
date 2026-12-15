@@ -9,7 +9,7 @@ Names are conceptual, not implemented. Freeze versioned semantics at C1, before 
 - Task registry: host-owned callback or registered serializable job; opaque task IDs, priority, deadline, estimate, continuation and cancellation token.
 - Engine: create/configure, submit, cancel, ingest signals, plan batch, report outcomes, virtual range, invalidate/subscribe, suspend/resume, metrics snapshot, dispose.
 - Executor: run bounded cooperative steps, return typed result (completed/yielded/cancelled/failed), apply backpressure, maintain thread affinity. No arbitrary callback held in core and no reentrant callback while holding a lock.
-- Capability discovery: versioned feature availability, active backend, fallback reason, limits, strict initialization error. No unsupported feature silently ignored.
+- Capability discovery: versioned feature availability, active executor (worker or inline), limits, and typed initialization errors with distinct causes: WebAssembly unavailable, blocked by policy, load, compile, instantiate, version mismatch and memory. No unsupported feature silently ignored.
 - Stable error vocabulary: invalid argument, unsupported capability, queue full, cancelled, disposed, timeout/deadline, incompatible ABI, host/worker failure. Specify ordering, lifetime, overflow, precision and result semantics before coding.
 - Virtualization: stable keys, half-open ranges, fixed/variable size and grid, viewport and measured size updates, anchor retention, bounded overscan, invalid input and empty dataset behavior. Fixed range avoids O(total items) allocation.
 - Reactivity: explicit dependency graph, batched invalidation, subscriptions/disposal, cycle behavior and bounded graph; no framework internals.
@@ -19,13 +19,13 @@ Names are conceptual, not implemented. Freeze versioned semantics at C1, before 
 
 ```ts
 import { createRuntime } from '@elshyn/web';
-const runtime = await createRuntime({ backend: 'auto', metrics: false });
+const runtime = await createRuntime({ metrics: false });
 const work = runtime.schedule({ priority: 'user-visible', run: step });
 work.cancel();
 runtime.dispose();
 ```
 
-`auto` must not fetch an external CDN, initialize on import, or silently select an incapable backend. Full engine backend and fallback subset are explicit. Feature entrypoints remain independently importable. Kotlin/Swift/Flutter use idiomatic lifecycle and async conventions, not a copied JS callback shape. Document ownership of instances, handles, buffers, tasks and subscriptions at every boundary.
+The browser engine requires WebAssembly. `createRuntime` rejects with a typed error naming the cause; it never substitutes another engine, fetches from an external CDN or initializes on import. Each call returns an independent, explicitly owned instance. Feature entrypoints remain independently importable. Each host uses idiomatic lifecycle and async conventions, not a copied JS callback shape. Document ownership of instances, handles, buffers, tasks and subscriptions at every boundary.
 
 ## Contract fixtures
 
