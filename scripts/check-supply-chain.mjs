@@ -23,7 +23,8 @@ const run = (label, cmd, args, cwd = root) => {
 };
 
 const gitleaks = await tool('gitleaks');
-const common = ['--redact', '--no-banner', '--ignore-gitleaks-allow', '--exit-code', '1'];
+// Every scan uses the pinned repository configuration, never GITLEAKS_CONFIG from the environment.
+const common = ['--redact', '--no-banner', '--ignore-gitleaks-allow', '--exit-code', '1', '--config', join(root, '.gitleaks.toml')];
 const temp = mkdtempSync(join(tmpdir(), 'elshyn-secrets-'));
 try {
   // Self-test with a random token generated here and never stored in the repository.
@@ -32,8 +33,8 @@ try {
     const dir = join(temp, name);
     mkdirSync(dir);
     writeFileSync(join(dir, 'probe.txt'), content);
-    // The probes use the repository configuration, so weakening it fails the self-test.
-    const result = capture(gitleaks, ['dir', ...common, '--config', join(root, '.gitleaks.toml'), '--verbose', dir]);
+    // The probes use the same configuration as the real scans, so weakening it fails the self-test.
+    const result = capture(gitleaks, ['dir', ...common, '--verbose', dir]);
     if (`${result.stdout}${result.stderr}`.includes(token)) fail('Scanner output exposed the value');
     return result.status === 1;
   };
