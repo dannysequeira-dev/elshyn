@@ -1,0 +1,5 @@
+# Default rules, no path or regex allowlist. A false positive needs a reviewed decision.
+title = "elshyn"
+
+[extend]
+useDefault = true

@@ -1,0 +1,20 @@
+# Spec 001 - complete first stable release
+
+Status: proposed; implementation not authorized. The maintainer requires a single public release, not a partial product. The release scope is web-first and platform-independent (ADR-0010). Detailed implementation decisions below remain proposed.
+
+Normative after approval: F01-F13 and all platform entries and deliverables in docs/release-matrix.json; product-scope.md, architecture.md, api-contract.md, platform-support.md, documentation.md, performance.md and release-policy.md. Exact tool/OS/API support and budgets are accepted at C0/C1. Every feature and target must map to tests, docs, packaging and evidence. No public release with missing acceptance criteria.
+
+## Acceptance criteria
+
+- AC01: core deterministic, safe, host-independent; no forbidden dependencies; bounded resource consumption and property/replay tests.
+- AC02: F01-F09 behavior passes common fixtures including lifecycle, cancel, overload, invalidation, ranges, resource limits, worker failure and privacy.
+- AC03: native Rust/C ABI/WASM and every adapter implement approved public contracts with typed capability status and errors; ABI ownership/thread safety independently audited.
+- AC04: all seven official targets pass platform integration, clean install, their declared environment matrix, examples and lifecycle evidence. Native verification is mandatory on Windows x64 and Linux x64; browser integration runs on Chromium, Firefox and WebKit. A support claim requires evidence from that environment; a WebKit automation result is not a Safari result.
+- AC05: reproducible benchmark suite compares meaningful baselines; final size/startup/latency/memory budgets approved and met; claims reflect actual evidence.
+- AC06: CLI commands, schema, tests and docs complete; CLI independent of the runtime, distributed, and validated by clean install on each claimed operating system.
+- AC07: full canonical docs, generated API references, site and GitHub Wiki for every adapter; validated links, runnable examples, coverage and parity.
+- AC08: governance, security, licensing, dependency audit, artifact integrity, staged package verification and explicit maintainer approval; one coordinated 1.0.0 publication only.
+- AC09: the F13 reference loop, driven by recorded synthetic frame-cadence traces (steady, faster, slower, irregular and stalled), satisfies all of: (a) in every frame the summed estimated cost of admitted non-critical work does not exceed the budget derived from the observed cadence; (b) critical work admitted above budget is reported, not dropped; (c) queue depth never exceeds its configured limit and rejection is explicit; (d) after cadence slows to a steady value, the budget comes within an approved tolerance of the budget derived from that value within an approved number of frames; when cadence becomes faster again, or after a stall, the budget rises by no more than an approved step per frame and never above the derived budget, so one stalled frame never yields a larger following budget; (e) the same trace produces identical decisions on repeated runs and, where both exist, on native and WASM; (f) the example declares no renderer or engine dependency. Numeric limits are approved at C1. The engine bounds admission; it does not preempt a step that overruns.
+- AC10: the browser engine runs only as the Rust implementation in WASM; there is no TypeScript engine or no-WASM fallback. Each initialization failure (WebAssembly unavailable, blocked by policy, load, compile, instantiate, version mismatch, memory) yields a distinct typed error, with no silent degradation and no external download. Importing any package is SSR-safe. Multiple explicitly owned runtime instances coexist without a mandatory singleton or global registry, and failure or disposal of one does not affect another. Without workers, registered jobs run inline through the same engine contracts.
+
+Non-goals, deferred mobile targets and supported scope are in product-scope.md. Do not add consumers, renderers, backends, automatic device optimization or unsupported platform commitments.

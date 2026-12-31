@@ -1,0 +1,159 @@
+{
+  "upstream": "https://github.com/github/spec-kit",
+  "version": "1.5.0",
+  "commit": "5e688358d1b016b4ea9ff0c06d463e0a526bdecf",
+  "provenance": "Hashes come from a specify init run into an empty directory with the installed specify-cli 1.5.0 (412 RECORD entries match the installation; direct_url.json names the commit above), not from this working tree. On 2026-12-14 the 403 packaged files were also byte-identical to a checkout of that commit, and the 29 governed files listed here (of the vendored set) were reproduced from it.",
+  "regenerate": "specify init <empty-dir> --integration claude --script ps --non-interactive --ignore-agent-tools",
+  "normalization": "CRLF to LF; installed_at, updated_at and the here option replaced by placeholders",
+  "license_sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+  "local_differences": [
+    {
+      "path": ".specify/memory/constitution.md",
+      "reason": "Elshyn constitution mirror; verified equal to docs/constitution.md"
+    }
+  ],
+  "files": {
+    ".claude/skills/speckit-analyze/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/analyze.md",
+      "sha256": "41ddabc8f1bba88c4ac71fb574c0774ad5cac9372fdf02b9e685260f1535a1f1"
+    },
+    ".claude/skills/speckit-checklist/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/checklist.md",
+      "sha256": "09cef4faad58819a0038deb72f4be3824d47e314630508ba30bdf853425f04f1"
+    },
+    ".claude/skills/speckit-clarify/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/clarify.md",
+      "sha256": "08f92ec4cdd06113f9fb130c4ed80016d2a3a2c11f23f06b1afa92f4d5efbdec"
+    },
+    ".claude/skills/speckit-constitution/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/constitution.md",
+      "sha256": "0ad69decec3b75629334e3a05e2fac82671dc77ab2c667d11d36bcf15ab41a63"
+    },
+    ".claude/skills/speckit-converge/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/converge.md",
+      "sha256": "25fee44573978f501389f16822f0e7cc830a9d842421eda312148a43f8daae27"
+    },
+    ".claude/skills/speckit-implement/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/implement.md",
+      "sha256": "1fdd09302b01d895429f01c01970a0034f5455885784c40f64360a28a4cc236f"
+    },
+    ".claude/skills/speckit-plan/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/plan.md",
+      "sha256": "d173ddd490d2dbfcf7439eacae882e7500f0282d27cdc02a8447b08498e5ab0d"
+    },
+    ".claude/skills/speckit-specify/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/specify.md",
+      "sha256": "24aeae9514d80bf81cf0d4e79b38e44845c84477e59aa6baf69fd4e02553a970"
+    },
+    ".claude/skills/speckit-tasks/SKILL.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/commands/tasks.md",
+      "sha256": "2555c9b73504c951f1faf305753640eacad196e1a4b954fc98b81067494db4d8"
+    },
+    ".specify/.gitignore": {
+      "category": "generated",
+      "sha256": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
+    },
+    ".specify/init-options.json": {
+      "category": "generated",
+      "volatile_fields_ignored": true,
+      "sha256": "9a79460819966fda02fe6313176102d07a3600385500dad387be020dda6d992e"
+    },
+    ".specify/integration.json": {
+      "category": "generated",
+      "sha256": "97bf9de90598d2c2834aa24339fb5011be367bb22ba14856616243c040c32a42"
+    },
+    ".specify/integrations/claude.manifest.json": {
+      "category": "generated",
+      "volatile_fields_ignored": true,
+      "sha256": "3f5e95f0c78914b6fc9772baf18717eabb31e3bd51fbda91c9e222ae8e94969a"
+    },
+    ".specify/integrations/speckit.manifest.json": {
+      "category": "generated",
+      "volatile_fields_ignored": true,
+      "sha256": "b1a0f801dcecc0b1baa6552eefb88862177154c94dcd0dde5c0781ab54858c05"
+    },
+    ".specify/memory/.constitution-template.json": {
+      "category": "generated",
+      "sha256": "8fc4b39294bae0c10d59547ad7d415b6f0e890d656cbf7171dd567f4e9054711"
+    },
+    ".specify/scripts/powershell/check-prerequisites.ps1": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/scripts/powershell/check-prerequisites.ps1",
+      "sha256": "5432d89bd471f8033ec3d45331c571bca8fd0cce1e7e746e88db9ddc882c3d9e"
+    },
+    ".specify/scripts/powershell/common.ps1": {
+      "category": "upstream-identical",
+      "source": "specify_cli/core_pack/scripts/powershell/common.ps1",
+      "sha256": "9eb4b79aa71bf7890244942ee5f3a0f7a411eef134a2d67532800a05b64b18dc"
+    },
+    ".specify/scripts/powershell/create-new-feature.ps1": {
+      "category": "upstream-identical",
+      "source": "specify_cli/core_pack/scripts/powershell/create-new-feature.ps1",
+      "sha256": "7d9089780ebfa314270e8d7e52e74415b60be6a1e2dd5806237185b435efbcdc"
+    },
+    ".specify/scripts/powershell/markdown_sections.py": {
+      "category": "upstream-identical",
+      "source": "specify_cli/markdown_sections.py",
+      "sha256": "b41b20010768e571ac007ecf6674be1df03f859a01e115ef8860dcf6932a4703"
+    },
+    ".specify/scripts/powershell/resolve-template.ps1": {
+      "category": "upstream-identical",
+      "source": "specify_cli/core_pack/scripts/powershell/resolve-template.ps1",
+      "sha256": "e87810c30c8ccc15ef07a14836942a3190060ea1e17234cabfc29a273f2a46dc"
+    },
+    ".specify/scripts/powershell/setup-plan.ps1": {
+      "category": "upstream-identical",
+      "source": "specify_cli/core_pack/scripts/powershell/setup-plan.ps1",
+      "sha256": "d3258fad7e108cf249176377da346cff8ed9beb5a3691274907cbe21a3503ec1"
+    },
+    ".specify/scripts/powershell/setup-tasks.ps1": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/scripts/powershell/setup-tasks.ps1",
+      "sha256": "943bbd3b41417627342e7523a1794e4fcae00d7b4376b9f83567a9564debd921"
+    },
+    ".specify/templates/checklist-template.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/templates/checklist-template.md",
+      "sha256": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1"
+    },
+    ".specify/templates/constitution-template.md": {
+      "category": "upstream-identical",
+      "source": "specify_cli/core_pack/templates/constitution-template.md",
+      "sha256": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3"
+    },
+    ".specify/templates/plan-template.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/templates/plan-template.md",
+      "sha256": "7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4"
+    },
+    ".specify/templates/spec-template.md": {
+      "category": "upstream-identical",
+      "source": "specify_cli/core_pack/templates/spec-template.md",
+      "sha256": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e"
+    },
+    ".specify/templates/tasks-template.md": {
+      "category": "rendered",
+      "source": "specify_cli/core_pack/templates/tasks-template.md",
+      "sha256": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842"
+    },
+    ".specify/workflows/speckit/workflow.yml": {
+      "category": "upstream-identical",
+      "source": "specify_cli/core_pack/workflows/speckit/workflow.yml",
+      "sha256": "dc0409237d62f267b2d496022cbafadb1fcebe2c1335127fead51dbcd5acbd84"
+    },
+    ".specify/workflows/workflow-registry.json": {
+      "category": "generated",
+      "volatile_fields_ignored": true,
+      "sha256": "0be54d9b3c2c961867b31917e11a96a3e569351a2637bbca0a9aaa70a6e62e7e"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "elshyn-foundation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.16.1+sha512.091d1dee7927575661b25dab3c2ae31cafc1c54d6b71ed6a6600cf0c1cb10434a447eae14015f1b23e2e6bedeed79df94a932e2164d2832280dce3fb32f656d1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:foundation": "node scripts/check-foundation.mjs",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check",
+    "check:scaffold": "node scripts/check-quality.mjs",
+    "check": "node scripts/check-foundation.mjs",
+    "agents:sync": "node scripts/sync-agents.mjs",
+    "agents:check": "node scripts/sync-agents.mjs --check",
+    "test:tooling": "node --test scripts/tests/*.test.mjs",
+    "check:all": "node scripts/check-all.mjs",
+    "check:supply-chain": "node scripts/check-supply-chain.mjs"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,27 @@
+# cargo-deny policy. The license allowlist also applies to npm (scripts/check-supply-chain.mjs).
+# Exceptions are per crate, with a reason, and reviewed by the maintainer. None exist.
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+
+[licenses]
+allow = [
+  "Apache-2.0",
+  "MIT",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+]
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "deny"
+wildcards = "deny"
+# Path dependencies between private workspace crates carry no version.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

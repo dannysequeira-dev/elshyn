@@ -1,0 +1,22 @@
+{
+  "architect": "opus",
+  "architecture-reviewer": "opus",
+  "security-reviewer": "opus",
+  "release-auditor": "opus",
+  "android-engineer": "sonnet",
+  "debugging-engineer": "sonnet",
+  "dependency-reviewer": "sonnet",
+  "docs-engineer": "sonnet",
+  "flutter-engineer": "sonnet",
+  "interop-engineer": "sonnet",
+  "ios-engineer": "sonnet",
+  "performance-engineer": "sonnet",
+  "quality-engineer": "sonnet",
+  "react-native-engineer": "sonnet",
+  "rust-core-engineer": "sonnet",
+  "tooling-engineer": "sonnet",
+  "web-adapter-engineer": "sonnet",
+  "web-runtime-engineer": "sonnet",
+  "repo-scout": "haiku",
+  "evidence-scout": "haiku"
+}

@@ -1,0 +1,4 @@
+{
+  "comment": "Non-secret test fixtures that the gate would otherwise report as key material. Each entry needs path, sha256 of the file bytes, reason and approvedBy (the maintainer). Keep empty until a specific exception is justified and reviewed.",
+  "files": []
+}
