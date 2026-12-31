@@ -72,3 +72,21 @@ jobs:
         run: rustup toolchain install
       - name: Run the Rust scaffold gate
         run: node scripts/check-quality.mjs --rust-only
+
+  # Stable merge check: skipped, failed or cancelled mandatory validation is not green.
+  required-ci:
+    name: required-ci
+    needs: validate
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require mandatory validation
+        shell: bash
+        env:
+          VALIDATION_RESULT: ${{ needs.validate.result }}
+        run: |
+          if [ "$VALIDATION_RESULT" != success ]; then
+            echo "Mandatory validation did not succeed: $VALIDATION_RESULT" >&2
+            exit 1
+          fi

@@ -9,7 +9,7 @@ A third-party version is pinned only if released at least 14 days earlier. `pnpm
 | Exception | Reason | Approved by |
 | --- | --- | --- |
 | Spec Kit v1.5.0 (released 2026-12-09) | vendored; 403 packaged files byte-identical to commit `5e688358d1b016b4ea9ff0c06d463e0a526bdecf`, 29 governed files reproduced from that source, license identical | maintainer, 2026-12-14 (conditional on the verification, which passed) |
-| Container image `rust:1.100.1-bookworm` (rebuilt 2026-12-04) | test environment only for an eligible Rust release; pinned by digest; never distributed | not yet approved; no exception is needed from 2026-12-18 |
+| Former container `rust:1.100.1-bookworm` | test environment only; the maintainer reported critical/high OS findings and no approved exception | quarantined; `check-linux.sh` intentionally refuses to use it |
 
 ## Pins
 
@@ -50,7 +50,7 @@ Nothing changes PATH or needs administrator rights. Set the variables again in e
 }
 ```
 
-On Linux x64 without a C toolchain or `sudo`, run `bash scripts/check-linux.sh` (Docker). On a Linux host that already has `build-essential`, install Rust with the same rustup version and checksum, then run `node scripts/check-all.mjs`.
+On a native Linux x64 host or WSL with a C toolchain, install Rust with the same rustup version and checksum, then run `node scripts/check-all.mjs`. Use the mandatory hosted Ubuntu gate if a local installation is unavailable. The Docker fallback is quarantined; a replacement needs a pinned digest, scan results and maintainer review.
 
 ## Licensing
 
